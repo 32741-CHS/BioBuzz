@@ -31,14 +31,11 @@ public class MainTeleOp extends OpMode {
 
     @Override
     public void init() {
-        simpleTelemetry.registerFtcTelemetry(telemetry);
-        botHardware = new BotHardware(hardwareMap);
-
-        // Subsystems
-
         // Pass all subsystems into the handler
         Feeder feeder;
         allSubsystems = new SubsystemHandler(
+                telemetry,
+                (botHardware = new BotHardware(hardwareMap)),
                 // (colourDetector = new ColourDetector()),
                 (goaltracker = new GoalTracker()),
                 (driverGamepad = GamepadWrapper.newDriverGamepad(gamepad1)),
@@ -52,10 +49,8 @@ public class MainTeleOp extends OpMode {
 
         drivetrain.bindToGamepad(driverGamepad); // Passing gamepad should be avoided as much as possible...
 
-        allSubsystems.init(botHardware);
-
         /// Key Binds
-        new StandardKeyBinds(botHardware, drivetrain, driverGamepad, shooterGamepad);
+        new StandardKeyBinds(true, botHardware, drivetrain, driverGamepad, shooterGamepad);
     }
 
     @Override

@@ -23,20 +23,20 @@ public class LightTeleOp extends OpMode {
     @Override
     public void init() {
         simpleTelemetry.registerFtcTelemetry(telemetry);
-        botHardware = new BotHardware(hardwareMap);
 
         // Pass all subsystems into the handler
         allSubsystems = new SubsystemHandler(
+                telemetry,
+                (botHardware = new BotHardware(hardwareMap)),
                 (driverGamepad = GamepadWrapper.newDriverGamepad(gamepad1)),
                 (shooterGamepad = GamepadWrapper.newOperatorGamepad(gamepad2)),
                 (drivetrain = new Drivetrain(0, 0, 0))
         );
 
         drivetrain.bindToGamepad(driverGamepad); // Passing gamepad should be avoided as much as possible...
-        allSubsystems.init(botHardware);
 
         /// Key Binds
-        new StandardKeyBinds(botHardware, drivetrain, driverGamepad, shooterGamepad);
+        new StandardKeyBinds(true, botHardware, drivetrain, driverGamepad, shooterGamepad);
 
         shooterGamepad.btnB /// Flywheel Manual Power Modifier
                 .onPress(() -> Globals.FLYWHEEL_POWER += 0.01);

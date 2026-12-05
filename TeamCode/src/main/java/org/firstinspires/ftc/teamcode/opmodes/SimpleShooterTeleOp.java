@@ -27,14 +27,12 @@ public class SimpleShooterTeleOp extends OpMode {
 
     @Override
     public void init() {
-        // Robot Hardware Special Init
-        simpleTelemetry.registerFtcTelemetry(telemetry);
-        botHardware = new BotHardware(hardwareMap);
-
         // Pass all subsystems into the handler
         GamepadWrapper driverGamepad, shooterGamepad;
 
         allSubsystems = new SubsystemHandler(
+                telemetry,
+                (botHardware = new BotHardware(hardwareMap)),
                 (driverGamepad = GamepadWrapper.newDriverGamepad(gamepad1)),
                 (shooterGamepad = GamepadWrapper.newOperatorGamepad(gamepad2)),
                 (drivetrain = new Drivetrain(0, 0, 0)),
@@ -48,13 +46,14 @@ public class SimpleShooterTeleOp extends OpMode {
         allSubsystems.init(botHardware);
 
         /// Key Binds
-        new StandardKeyBinds(botHardware, drivetrain, driverGamepad, shooterGamepad);
+        new StandardKeyBinds(true, botHardware, drivetrain, driverGamepad, shooterGamepad);
+
+        botHardware.intake.setPower(1);
+        botHardware.feeder.setPower(1);
     }
 
     @Override
     public void loop() {
-        botHardware.intake.setPower(1);
-        botHardware.feeder.setPower(1);
         botHardware.servo.setPosition(SERVO_SMALL_BALL);
 
         allSubsystems.update();

@@ -35,7 +35,6 @@ public class OdometerTest extends OpMode {
         simpleTelemetry.addData("Y INCH", pos.getY(DistanceUnit.INCH));
         simpleTelemetry.addData("Heading RADIANS", pos.getHeading(AngleUnit.RADIANS));
         simpleTelemetry.update();
-
     }
 
 
