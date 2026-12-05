@@ -16,7 +16,7 @@ import org.firstinspires.ftc.teamcode.utils.SubsystemBase;
 public class Feeder implements SubsystemBase, MotorBasicActions {
     public static double NECTAR_SERVO_POS = 0.0;
     public static double POLLEN_SERVO_POS = 0.45;
-    private final Flywheel flywheel;
+    private final AdvancedFlywheel advancedFlywheel;
     // private final ColourDetector colourDetector;
     private double desiredPower = 0;
     private boolean reverseMode = false;
@@ -25,8 +25,8 @@ public class Feeder implements SubsystemBase, MotorBasicActions {
     // private WebcamName insideCam;
     private Globals.BallType currentBallType = Globals.BallType.Big;
 
-    public Feeder(Flywheel flywheel/*, ColourDetector colourDetector*/) {
-        this.flywheel = flywheel;
+    public Feeder(AdvancedFlywheel advancedFlywheel/*, ColourDetector colourDetector*/) {
+        this.advancedFlywheel = advancedFlywheel;
         // this.colourDetector = colourDetector;
     }
 
@@ -52,7 +52,7 @@ public class Feeder implements SubsystemBase, MotorBasicActions {
         applyServoPosition();
 
         simpleTelemetry.addData("Feeder Power", reverseMode ? -FEEDER_POWER : FEEDER_POWER);
-        simpleTelemetry.addData("Flywheel ready to feed?", flywheel.isReadyForFeed());
+        simpleTelemetry.addData("AdvancedFlywheel ready to feed?", advancedFlywheel.isReadyForFeed());
         simpleTelemetry.addData("Ball Type", currentBallType.name());
         if (servo != null) {
             simpleTelemetry.addData("Pusher Servo Position", servo.getPosition());
@@ -75,7 +75,7 @@ public class Feeder implements SubsystemBase, MotorBasicActions {
     }
 
     public void tryRunMotorIfReady() {
-        if (flywheel.isReadyForFeed()) {
+        if (advancedFlywheel.isReadyForFeed()) {
             /// Make servo go to correct position based on ball size
             desiredPower = reverseMode ? -FEEDER_POWER : FEEDER_POWER;
         }

@@ -37,8 +37,8 @@ public class SimpleFeederAndFlywheel implements SubsystemBase {
     @Override
     public void update() {
         flywheel.setVelocity((!isFlywheelIdled) ? desiredRPS() * GOBILDA_5203_6000RPM : 0);
-        simpleTelemetry.addData("Flywheel RPS", getFlywheelRPS());
-        simpleTelemetry.addData("Flywheel Error", getFlywheelErrorRPS());
+        simpleTelemetry.addData("AdvancedFlywheel RPS", getFlywheelRPS());
+        simpleTelemetry.addData("AdvancedFlywheel Error", getFlywheelErrorRPS());
     }
 
     double desiredRPS() {

@@ -23,7 +23,7 @@ import org.firstinspires.ftc.teamcode.configs.BotHardware;
 import org.firstinspires.ftc.teamcode.utils.SubsystemBase;
 
 @Configurable
-public class Flywheel implements SubsystemBase {
+public class AdvancedFlywheel implements SubsystemBase {
     private static final double CameraDisplacementX = 0.06;
     private static final double CameraHeight = 0.37;
     private static final double HeightFromAprilTag = 0.15; // tweak if not good
@@ -44,7 +44,7 @@ public class Flywheel implements SubsystemBase {
     private double distance = Double.NaN;
     private double zRadians = Double.NaN;
 
-    public Flywheel(/*, ColourDetector cam*/) {
+    public AdvancedFlywheel(/*, ColourDetector cam*/) {
         // this.colourDetector = cam;
     }
 
@@ -70,9 +70,9 @@ public class Flywheel implements SubsystemBase {
 
         flywheel.setVelocity(canSpinFlywheel ? desiredFlywheelRPS * 28.0 : 0);
 
-        panelsGraph.addData("Flywheel Vel", canSpinFlywheel ? desiredFlywheelRPS * GOBILDA_5203_6000RPM : 0);
-        panelsGraph.addData("Flywheel RPS", getFlywheelRPS());
-        panelsGraph.addData("Flywheel Error", getFlywheelErrorRPS());
+        panelsGraph.addData("AdvancedFlywheel Vel", canSpinFlywheel ? desiredFlywheelRPS * GOBILDA_5203_6000RPM : 0);
+        panelsGraph.addData("AdvancedFlywheel RPS", getFlywheelRPS());
+        panelsGraph.addData("AdvancedFlywheel Error", getFlywheelErrorRPS());
     }
 
     private void UpdateDynamicRPS() {
@@ -139,7 +139,7 @@ public class Flywheel implements SubsystemBase {
                 Py = Py + Vy * TIME_INTERVAL;
 
                 if (Py <= 0.001) {
-                    simpleTelemetry.addData("Flywheel Simulation", "Ball altitude cannot be less than zero.");
+                    simpleTelemetry.addData("AdvancedFlywheel Simulation", "Ball altitude cannot be less than zero.");
                     desiredRPS += desiredRPS / 100 * 5;
                     break;
                 }
@@ -147,9 +147,9 @@ public class Flywheel implements SubsystemBase {
                 // MATH FIX 10: "reached" now means crossing the goal distance AT or ABOVE the goal height
                 if (Px >= horizontalDistance) {
                     if (Py >= verticalDistance) {
-                        simpleTelemetry.addData("Flywheel Simulation", "Ball reached simulated position.");
+                        simpleTelemetry.addData("AdvancedFlywheel Simulation", "Ball reached simulated position.");
                     } else {
-                        simpleTelemetry.addData("Flywheel Simulation", "Ball arrived below target, desiredRPS increased by 5%.");
+                        simpleTelemetry.addData("AdvancedFlywheel Simulation", "Ball arrived below target, desiredRPS increased by 5%.");
                         desiredRPS += desiredRPS / 100 * 5;
                     }
                     simulationComplete = true;
@@ -159,8 +159,8 @@ public class Flywheel implements SubsystemBase {
                 if (currTime > SIMULATION_TIMEOUT) {
                     simulationComplete = true;
                     if (!(Px >= horizontalDistance)) {
-                        simpleTelemetry.addData("Flywheel Simulation", "Ball failed to reach simulated position.");
-                        simpleTelemetry.addData("Flywheel Simulation", "desiredRPS increased by 5% to account for failure.");
+                        simpleTelemetry.addData("AdvancedFlywheel Simulation", "Ball failed to reach simulated position.");
+                        simpleTelemetry.addData("AdvancedFlywheel Simulation", "desiredRPS increased by 5% to account for failure.");
                         desiredRPS += desiredRPS / 100 * 5;
                     }
                     break;

@@ -8,9 +8,9 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.configs.BotHardware;
 import org.firstinspires.ftc.teamcode.configs.StandardKeyBinds;
+import org.firstinspires.ftc.teamcode.subsystems.AdvancedFlywheel;
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.subsystems.Feeder;
-import org.firstinspires.ftc.teamcode.subsystems.Flywheel;
 import org.firstinspires.ftc.teamcode.subsystems.GamepadWrapper;
 import org.firstinspires.ftc.teamcode.subsystems.GoalTracker;
 import org.firstinspires.ftc.teamcode.subsystems.SubsystemHandler;
@@ -24,7 +24,7 @@ public class MainTeleOp extends OpMode {
     private BotHardware botHardware;
     private SubsystemHandler allSubsystems;
     private Drivetrain drivetrain;
-    private Flywheel flywheel;
+    private AdvancedFlywheel advancedFlywheel;
     // private ColourDetector colourDetector;
     private Turret turret;
     private GoalTracker goaltracker;
@@ -43,8 +43,8 @@ public class MainTeleOp extends OpMode {
                 (drivetrain = new Drivetrain(0, 0, 0)),
 
                 (turret = new Turret(drivetrain)),
-                (flywheel = new Flywheel(/*, colourDetector*/)),
-                (feeder = new Feeder(flywheel/*, colourDetector*/))
+                (advancedFlywheel = new AdvancedFlywheel(/*, colourDetector*/)),
+                (feeder = new Feeder(advancedFlywheel/*, colourDetector*/))
         );
 
         drivetrain.bindToGamepad(driverGamepad); // Passing gamepad should be avoided as much as possible...
@@ -66,7 +66,7 @@ public class MainTeleOp extends OpMode {
                 Math.toDegrees(drivetrain.getHeading())
         );
 
-        // Flywheel & Turret
+        // AdvancedFlywheel & Turret
         if (goaltracker.getBest() != null) {
             double distanceToGoal = goaltracker.getDistance();
             double xRadians = goaltracker.getXRadians();
@@ -75,8 +75,8 @@ public class MainTeleOp extends OpMode {
                 turret.setHasGoal(true);
                 turret.changeGoal(distanceToGoal, xRadians, zRadians);
             }
-            if (flywheel != null) {
-                flywheel.changeGoal(distanceToGoal, zRadians);
+            if (advancedFlywheel != null) {
+                advancedFlywheel.changeGoal(distanceToGoal, zRadians);
             }
         } else {
             if (turret != null) {

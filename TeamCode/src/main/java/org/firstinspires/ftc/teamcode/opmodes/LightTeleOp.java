@@ -38,7 +38,7 @@ public class LightTeleOp extends OpMode {
         /// Key Binds
         new StandardKeyBinds(true, botHardware, drivetrain, driverGamepad, shooterGamepad);
 
-        shooterGamepad.btnB /// Flywheel Manual Power Modifier
+        shooterGamepad.btnB /// AdvancedFlywheel Manual Power Modifier
                 .onPress(() -> Globals.FLYWHEEL_POWER += 0.01);
         shooterGamepad.btnX
                 .onRelease(() -> Globals.FLYWHEEL_POWER -= 0.01);

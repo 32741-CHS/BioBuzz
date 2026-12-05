@@ -8,8 +8,8 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.configs.BotHardware;
 import org.firstinspires.ftc.teamcode.configs.StandardKeyBinds;
+import org.firstinspires.ftc.teamcode.subsystems.AdvancedFlywheel;
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
-import org.firstinspires.ftc.teamcode.subsystems.Flywheel;
 import org.firstinspires.ftc.teamcode.subsystems.GamepadWrapper;
 import org.firstinspires.ftc.teamcode.subsystems.GoalTrackerSimple;
 import org.firstinspires.ftc.teamcode.subsystems.SimpleFeederAndFlywheel;
@@ -22,7 +22,7 @@ public class SimpleShooterTeleOp extends OpMode {
     private Drivetrain drivetrain;
     private GoalTrackerSimple goalTrackerSimple;
     private SimpleFeederAndFlywheel simpleFeederAndFlywheel;
-    private Flywheel fancyFlywheel;
+    private AdvancedFlywheel fancyAdvancedFlywheel;
 
 
     @Override
@@ -38,7 +38,7 @@ public class SimpleShooterTeleOp extends OpMode {
                 (drivetrain = new Drivetrain(0, 0, 0)),
                 (goalTrackerSimple = new GoalTrackerSimple()),
                 // (simpleFeederAndFlywheel = new SimpleFeederAndFlywheel(goalTrackerSimple)),
-                (fancyFlywheel = new Flywheel())
+                (fancyAdvancedFlywheel = new AdvancedFlywheel())
         );
 
         drivetrain.bindToGamepad(driverGamepad); // Passing gamepad should be avoided as much as possible...
@@ -58,7 +58,7 @@ public class SimpleShooterTeleOp extends OpMode {
 
         allSubsystems.update();
 
-        fancyFlywheel.changeGoal(goalTrackerSimple.getDistance(), goalTrackerSimple.getZHeading());
+        fancyAdvancedFlywheel.changeGoal(goalTrackerSimple.getDistance(), goalTrackerSimple.getZHeading());
 
         drivetrain.turnInput(goalTrackerSimple.getXHeading());
 

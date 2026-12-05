@@ -40,7 +40,7 @@ public class Globals {
     // Panels
     public static final SimpleTelemetry simpleTelemetry = new SimpleTelemetry();
     public static final TelemetryManager panelsGraph = PanelsTelemetry.INSTANCE.getTelemetry();
-    /// Flywheel constants
+    /// AdvancedFlywheel constants
     public static final double Gravity = 9.81,
             DECAY_SPIN = 0.223, // Guessed, tweak it ig
             AERODYNAMIC_DRAG = 0.00005320098663,
@@ -60,17 +60,16 @@ public class Globals {
     // 0mm inward = nectar
     // Feeder
     public static final NectarColorEnum NectarColor = NectarColorEnum.Red;
+    /// Misc
+    public static final double INCHES_TO_METERS = 0.0254;
     public static boolean fieldCentricDriving = false;
     /// Light Op Mode
     public static double FLYWHEEL_POWER = 0.588;
-
     public static boolean isRedAlliance = true;
-
     /// Servo Ranges
     public static double
             SERVO_BIG_BALL = 0,
             SERVO_SMALL_BALL = 1;
-
 
     /// Ball colors & Detection
     public enum NectarColorEnum {

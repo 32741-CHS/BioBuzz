@@ -29,9 +29,9 @@ Wi-Fi you will never have internet connection.
 ##### Only our Terms
 
 * Subsystem --- An indecent system designed to handle one very specific task e.g make sure that the
-  flywheel runs at the correct speed.
+  advancedFlywheel runs at the correct speed.
 * FlyWheel --- The very fast spinning wheel that shoots the ball into space.
-* Shooter --- The system that runs the flywheel
+* Shooter --- The system that runs the advancedFlywheel
 * Intake --- The contraption that sucks in balls into the robot.
 
 ##### FTC Terms
