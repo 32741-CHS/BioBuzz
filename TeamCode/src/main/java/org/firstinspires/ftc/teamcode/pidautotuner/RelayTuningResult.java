@@ -1,21 +1,33 @@
 package org.firstinspires.ftc.teamcode.pidautotuner;
 
+import android.annotation.SuppressLint;
+
+import androidx.annotation.NonNull;
+
 /**
  * Raw output of a relay-feedback test: the ultimate gain and period,
  * plus the measurements used to compute them.
  */
 public class RelayTuningResult {
 
-    /** Ultimate gain, computed as {@code 4*d / (pi*a)}. */
+    /**
+     * Ultimate gain, computed as {@code 4*d / (pi*a)}.
+     */
     public final double Ku;
 
-    /** Ultimate period, in seconds -- the period of the sustained oscillation. */
+    /**
+     * Ultimate period, in seconds -- the period of the sustained oscillation.
+     */
     public final double Tu;
 
-    /** Oscillation amplitude (half the average peak-to-peak swing), in setpoint units. */
+    /**
+     * Oscillation amplitude (half the average peak-to-peak swing), in setpoint units.
+     */
     public final double amplitude;
 
-    /** The relay output amplitude {@code d} that was used to produce the oscillation. */
+    /**
+     * The relay output amplitude {@code d} that was used to produce the oscillation.
+     */
     public final double relayAmplitude;
 
     public RelayTuningResult(double Ku, double Tu, double amplitude, double relayAmplitude) {
@@ -25,6 +37,8 @@ public class RelayTuningResult {
         this.relayAmplitude = relayAmplitude;
     }
 
+    @NonNull
+    @SuppressLint("DefaultLocale")
     @Override
     public String toString() {
         return String.format(

@@ -77,10 +77,15 @@ public class MainTeleOp extends OpMode {
             double xRadians = goaltracker.getXRadians();
             double zRadians = goaltracker.getZRadians();
             if (turret != null) {
+                turret.setHasGoal(true);
                 turret.changeGoal(distanceToGoal, xRadians, zRadians);
             }
             if (flywheel != null) {
                 flywheel.changeGoal(distanceToGoal, zRadians);
+            }
+        } else {
+            if (turret != null) {
+                turret.setHasGoal(false);
             }
         }
     }

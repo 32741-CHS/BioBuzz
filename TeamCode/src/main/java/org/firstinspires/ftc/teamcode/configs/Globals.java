@@ -68,8 +68,8 @@ public class Globals {
 
     /// Servo Ranges
     public static double
-            SERVO_BIG_BALL = 0.9,
-            SERVO_SMALL_BALL = 0.7;
+            SERVO_BIG_BALL = 0,
+            SERVO_SMALL_BALL = 1;
 
 
     /// Ball colors & Detection

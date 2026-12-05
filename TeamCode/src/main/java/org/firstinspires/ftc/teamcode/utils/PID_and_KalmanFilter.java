@@ -7,14 +7,14 @@ public class PID_and_KalmanFilter {
     // in this code we still need to PID tuning with the constants, we also need to
     // find the measured noise covariance
 
+    // Tuning stuff
+    public static double Kp = 0.8;
+    public static double Ki = 0;
+    public static double Kd = 0.005;
     // PID_system
     private final ElapsedTime timerX = new ElapsedTime();
     private final ElapsedTime timerY = new ElapsedTime();
     private final ElapsedTime timerA = new ElapsedTime();
-    // Tuning stuff
-    public final double Kp = 1.0;
-    public final double Ki = 0;
-    public final double Kd = 0;
     // Kalman Filter
     private double Uhatx = 0.00; // real believed x position
     private double Px = 1.00; // x error covariance

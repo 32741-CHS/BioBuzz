@@ -81,9 +81,12 @@ public class Turret implements SubsystemBase {
     @Override
     public void update() {
         if (!AllowAutoRotate) return;
-        if (!HasGoal) return;
         if (drivetrain == null || drivetrain.getFollower() == null || CurrentGoalPosition == null)
             return;
+        if (!HasGoal) {
+            drivetrain.turnInput(0);
+            return;
+        }
 
         CurrentRotation = drivetrain.getHeading() - IMUHeadingOffset;
         simpleTelemetry.addData("Turret Rotation", CurrentRotation);

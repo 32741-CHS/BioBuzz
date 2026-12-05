@@ -36,6 +36,7 @@ public class Flywheel implements SubsystemBase {
     public static boolean useDynamicSpeed = true;
     public static boolean canSpinFlywheel = true;
     public static boolean doSimulation = true; // set to false if lag
+    public static double flywheelGearRatioScaleFactor = 10;
     // private final ColourDetector colourDetector;
     private DcMotorEx flywheel;
     // private WebcamName insideCam;
@@ -67,7 +68,7 @@ public class Flywheel implements SubsystemBase {
     public void update() {
         if (useDynamicSpeed) UpdateDynamicRPS();
 
-        flywheel.setVelocity(canSpinFlywheel ? desiredFlywheelRPS * GOBILDA_5203_6000RPM : 0);
+        flywheel.setVelocity(canSpinFlywheel ? desiredFlywheelRPS * 28.0 : 0);
 
         panelsGraph.addData("Flywheel Vel", canSpinFlywheel ? desiredFlywheelRPS * GOBILDA_5203_6000RPM : 0);
         panelsGraph.addData("Flywheel RPS", getFlywheelRPS());
@@ -174,7 +175,7 @@ public class Flywheel implements SubsystemBase {
     }
 
     public double getFlywheelRPS() {
-        return flywheel.getVelocity() / GOBILDA_5203_6000RPM;
+        return flywheel.getVelocity() / GOBILDA_5203_6000RPM * flywheelGearRatioScaleFactor;
     }
 
     public double getFlywheelErrorRPS() {

@@ -13,15 +13,14 @@ import org.firstinspires.ftc.teamcode.configs.BotHardware;
 
 @Autonomous(name = "IntakeFeederShooterTest", group = "Tests")
 public class IntakeFeederShooterTest extends LinearOpMode {
-    double requestedRPS = 12;
-    private BotHardware botHardware;
+    public static double requestedRPS = 12;
 
     @Override
     public void runOpMode() {
         // New botHardware To make force fresh init and reduce risk of improper motor
         // config.
         simpleTelemetry.registerFtcTelemetry(telemetry);
-        botHardware = new BotHardware(hardwareMap);
+        BotHardware botHardware = new BotHardware(hardwareMap);
 
         simpleTelemetry.addData("HOW TO USE", "Controller/Gamepad 1 right stick changes flywheel speed/power");
         simpleTelemetry.update();

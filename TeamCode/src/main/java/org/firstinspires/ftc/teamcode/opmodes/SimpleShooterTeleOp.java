@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
+import static org.firstinspires.ftc.teamcode.configs.Globals.SERVO_SMALL_BALL;
 import static org.firstinspires.ftc.teamcode.configs.Globals.simpleTelemetry;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
@@ -14,7 +15,7 @@ import org.firstinspires.ftc.teamcode.subsystems.GoalTrackerSimple;
 import org.firstinspires.ftc.teamcode.subsystems.SimpleFeederAndFlywheel;
 import org.firstinspires.ftc.teamcode.subsystems.SubsystemHandler;
 
-@TeleOp(name = "Simple Shooter Light TeleOp")
+@TeleOp(name = "Simple Shooter TeleOp")
 public class SimpleShooterTeleOp extends OpMode {
     private BotHardware botHardware;
     private SubsystemHandler allSubsystems;
@@ -52,6 +53,10 @@ public class SimpleShooterTeleOp extends OpMode {
 
     @Override
     public void loop() {
+        botHardware.intake.setPower(1);
+        botHardware.feeder.setPower(1);
+        botHardware.servo.setPosition(SERVO_SMALL_BALL);
+
         allSubsystems.update();
 
         fancyFlywheel.changeGoal(goalTrackerSimple.getDistance(), goalTrackerSimple.getZHeading());
