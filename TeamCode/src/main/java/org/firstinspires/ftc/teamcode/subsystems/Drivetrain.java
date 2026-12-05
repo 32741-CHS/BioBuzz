@@ -52,10 +52,15 @@ public class Drivetrain implements SubsystemBase {
 
     @Override
     public void update() {
+        double
+                ly = -driverGamepad.raw.left_stick_y,
+                lx = -driverGamepad.raw.left_stick_x,
+                rx = -driverGamepad.raw.right_stick_x;
+
         if (driverGamepad != null) { // Runs only if bindToGamepad called
-            forwardInput(powerMultiplier * deadband(-driverGamepad.raw.left_stick_y));
-            strafeInput(powerMultiplier * deadband(-driverGamepad.raw.left_stick_x));
-            turnInput(powerMultiplier * deadband(-driverGamepad.raw.right_stick_x));
+            forwardInput(powerMultiplier * deadband(ly));
+            strafeInput(powerMultiplier * deadband(lx));
+            turnInput(powerMultiplier * deadband(rx));
         }
 
         if (fieldCentricDriving) {

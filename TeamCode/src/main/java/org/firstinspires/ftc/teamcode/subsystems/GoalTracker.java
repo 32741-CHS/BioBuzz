@@ -96,7 +96,7 @@ public class GoalTracker implements SubsystemBase {
         simpleTelemetry.addData("GoalTracker Best", best);
         lastSeenGoalTimestampMillisecs = System.currentTimeMillis();
 
-        distanceToGoal = best.ftcPose.range;
+        distanceToGoal = best.ftcPose.range / 100 * 2.54; // Convert from inch to metres
         xRadians = Math.toRadians(best.ftcPose.bearing);
         zRadians = Math.toRadians(best.ftcPose.elevation);
 

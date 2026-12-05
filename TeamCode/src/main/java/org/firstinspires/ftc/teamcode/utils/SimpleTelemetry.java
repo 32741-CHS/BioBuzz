@@ -15,6 +15,11 @@ public class SimpleTelemetry {
     public SimpleTelemetry() {
     }
 
+    public <T> void addData(String key, T value) {
+        panelsTelemetry.addData(key, value);
+        if (telemetry != null) telemetry.addData(key, value);
+    }
+
     public void registerFtcTelemetry(Telemetry telemetry) {
         this.telemetry = telemetry;
     }
@@ -22,16 +27,7 @@ public class SimpleTelemetry {
     public void update() {
         panelsTelemetry.update();
         if (telemetry != null) telemetry.update();
-
     }
 
-    public void addData(String key, double value) {
-        panelsTelemetry.addData(key, value);
-        if (telemetry != null) telemetry.addData(key, value);
-    }
 
-    public void addData(String key, Object value) {
-        panelsTelemetry.addData(key, value);
-        if (telemetry != null) telemetry.addData(key, value);
-    }
 }

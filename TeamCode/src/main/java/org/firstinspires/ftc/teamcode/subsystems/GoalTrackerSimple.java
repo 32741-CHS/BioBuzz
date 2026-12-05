@@ -74,7 +74,7 @@ public class GoalTrackerSimple implements SubsystemBase {
 
         if (best == null) return;
 
-        distanceToGoal = best.ftcPose.range;
+        distanceToGoal = best.ftcPose.range / 100 * 2.54; // In metres
         xHeading = Math.toRadians(best.ftcPose.bearing);
         zHeading = Math.toRadians(best.ftcPose.elevation);
 
@@ -93,7 +93,7 @@ public class GoalTrackerSimple implements SubsystemBase {
     }
 
     public double getDistance() {
-        return distanceToGoal / 100 * 2.54;
+        return distanceToGoal;
     }
 
     public double getXHeading() {

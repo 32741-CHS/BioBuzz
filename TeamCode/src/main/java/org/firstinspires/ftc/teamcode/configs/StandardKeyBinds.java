@@ -1,13 +1,22 @@
 package org.firstinspires.ftc.teamcode.configs;
 
+import static org.firstinspires.ftc.teamcode.configs.Globals.simpleTelemetry;
+
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.subsystems.GamepadWrapper;
 
 public class StandardKeyBinds {
     public StandardKeyBinds(boolean allowFeederToRunUnchecked, BotHardware botHardware, Drivetrain drivetrain, GamepadWrapper driverGamepad, GamepadWrapper shooterGamepad) {
+
         driverGamepad.leftTrigger /// Speed Modifier
                 .onPress(() -> drivetrain.speed(0.5))
                 .onRelease(() -> drivetrain.speed(1));
+
+        driverGamepad.btnB.onPress(() -> {
+            Globals.isRedAlliance = !Globals.isRedAlliance;
+            simpleTelemetry.addData("isRedAlliance", Globals.isRedAlliance);
+        });
+        simpleTelemetry.addData("isRedAlliance", Globals.isRedAlliance);
 
         if (allowFeederToRunUnchecked)
             shooterGamepad.rightTrigger /// Feeder Toggle
