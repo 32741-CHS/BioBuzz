@@ -9,7 +9,7 @@ import com.pedropathing.math.Pose;
 import org.firstinspires.ftc.teamcode.configs.BotHardware;
 import org.firstinspires.ftc.teamcode.configs.Globals;
 import org.firstinspires.ftc.teamcode.configs.pedro.Constants;
-import org.firstinspires.ftc.teamcode.subsystem_interfaces.SubsystemBase;
+import org.firstinspires.ftc.teamcode.utils.SubsystemBase;
 
 /// OldDrivetrain class design for movement handling.
 /// It controls all four vector wheels + gathers data from odometry.

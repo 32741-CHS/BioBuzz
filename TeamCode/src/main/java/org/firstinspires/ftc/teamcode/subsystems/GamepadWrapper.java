@@ -8,7 +8,7 @@ import com.bylazar.gamepad.PanelsGamepad;
 import com.qualcomm.robotcore.hardware.Gamepad;
 
 import org.firstinspires.ftc.teamcode.configs.BotHardware;
-import org.firstinspires.ftc.teamcode.subsystem_interfaces.SubsystemBase;
+import org.firstinspires.ftc.teamcode.utils.SubsystemBase;
 
 import java.util.ArrayList;
 import java.util.Collections;

@@ -10,7 +10,7 @@ import com.pedropathing.ivy.Scheduler;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.configs.BotHardware;
 import org.firstinspires.ftc.teamcode.configs.Globals;
-import org.firstinspires.ftc.teamcode.subsystem_interfaces.SubsystemBase;
+import org.firstinspires.ftc.teamcode.utils.SubsystemBase;
 
 import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;

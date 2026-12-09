@@ -6,7 +6,7 @@ import com.bylazar.camerastream.PanelsCameraStream;
 import com.bylazar.configurables.annotations.Configurable;
 
 import org.firstinspires.ftc.teamcode.configs.BotHardware;
-import org.firstinspires.ftc.teamcode.subsystem_interfaces.SubsystemBase;
+import org.firstinspires.ftc.teamcode.utils.SubsystemBase;
 import org.firstinspires.ftc.vision.VisionPortal;
 import org.firstinspires.ftc.vision.opencv.ImageRegion;
 import org.firstinspires.ftc.vision.opencv.PredominantColorProcessor;
@@ -44,7 +44,7 @@ public class FtcColourSensor implements SubsystemBase, ColourSensor {
         result = colorSensor.getAnalysis();
         simpleTelemetry.addData("CamColourSensor", "Colour Classified: " + result.closestSwatch.toString());
     }
-    
+
     @Override
     public boolean isRedBall() {
         return result.closestSwatch == PredominantColorProcessor.Swatch.RED;
