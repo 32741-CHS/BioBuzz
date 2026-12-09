@@ -5,7 +5,6 @@ import static org.firstinspires.ftc.teamcode.configs.Globals.simpleTelemetry;
 import com.bylazar.camerastream.PanelsCameraStream;
 import com.bylazar.configurables.annotations.Configurable;
 
-import org.firstinspires.ftc.teamcode.configs.BallType;
 import org.firstinspires.ftc.teamcode.configs.BotHardware;
 import org.firstinspires.ftc.teamcode.subsystem_interfaces.SubsystemBase;
 import org.firstinspires.ftc.vision.VisionPortal;
@@ -13,7 +12,7 @@ import org.firstinspires.ftc.vision.opencv.ImageRegion;
 import org.firstinspires.ftc.vision.opencv.PredominantColorProcessor;
 
 @Configurable
-public class SimpleColourSensor implements SubsystemBase {
+public class FtcColourSensor implements SubsystemBase, ColourSensor {
 
     private PredominantColorProcessor colorSensor;
     private PredominantColorProcessor.Result result;
@@ -45,17 +44,14 @@ public class SimpleColourSensor implements SubsystemBase {
         result = colorSensor.getAnalysis();
         simpleTelemetry.addData("CamColourSensor", "Colour Classified: " + result.closestSwatch.toString());
     }
+    
+    @Override
+    public boolean isRedBall() {
+        return result.closestSwatch == PredominantColorProcessor.Swatch.RED;
+    }
 
-    public BallType getBallType() {
-        switch (result.closestSwatch) {
-            case RED:
-            case BLUE:
-                return BallType.Big;
-            case YELLOW:
-                return BallType.Small;
-            default:
-                return BallType.None;
-        }
-
+    @Override
+    public boolean isYellowBall() {
+        return result.closestSwatch == PredominantColorProcessor.Swatch.YELLOW;
     }
 }

@@ -110,9 +110,9 @@ public class AdvancedFlywheel implements SubsystemBase {
 
         double ballMass = BALL_GENERAL_MASS;
         /*
-        if (colourDetector.getBallType(insideCam) == Globals.BallType.Big) {
+        if (colourDetector.getBallType(insideCam) == Globals.BallSize.Big) {
             ballMass = NectarMass;
-        } else if (colourDetector.getBallType(insideCam) == Globals.BallType.Small) {
+        } else if (colourDetector.getBallType(insideCam) == Globals.BallSize.Small) {
             ballMass = PollenMass;
         }
         */

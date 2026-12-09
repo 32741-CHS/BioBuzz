@@ -7,9 +7,9 @@ import com.bylazar.configurables.annotations.Configurable;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
 
-import org.firstinspires.ftc.teamcode.configs.BallType;
 import org.firstinspires.ftc.teamcode.configs.BotHardware;
 import org.firstinspires.ftc.teamcode.subsystem_interfaces.SubsystemBase;
+import org.firstinspires.ftc.teamcode.subsystems.colour_sensors.BallSize;
 import org.firstinspires.ftc.teamcode.subsystems.flywheels.AdvancedFlywheel;
 import org.firstinspires.ftc.teamcode.utils.MotorBasicActions;
 
@@ -24,7 +24,7 @@ public class Feeder implements SubsystemBase, MotorBasicActions {
     private DcMotor feeder;
     private Servo servo;
     // private WebcamName insideCam;
-    private BallType currentBallType = BallType.Big;
+    private BallSize currentBallSize = BallSize.Big;
 
     public Feeder(AdvancedFlywheel advancedFlywheel) {
         this.advancedFlywheel = advancedFlywheel;
@@ -43,8 +43,8 @@ public class Feeder implements SubsystemBase, MotorBasicActions {
     public void update() {
         /*
         if (colourDetector == null && insideCam == null) return;
-        Globals.BallType detectedType = colourDetector.getBallType(insideCam);
-        if (detectedType != Globals.BallType.None) {
+        Globals.BallSize detectedType = colourDetector.getBallType(insideCam);
+        if (detectedType != Globals.BallSize.None) {
             setBallType(detectedType);
         }
         */
@@ -54,7 +54,7 @@ public class Feeder implements SubsystemBase, MotorBasicActions {
 
         simpleTelemetry.addData("Feeder Power", reverseMode ? -FEEDER_POWER : FEEDER_POWER);
         simpleTelemetry.addData("AdvancedFlywheel ready to feed?", advancedFlywheel.isReadyForFeed());
-        simpleTelemetry.addData("Ball Type", currentBallType.name());
+        simpleTelemetry.addData("Ball Type", currentBallSize.name());
         if (servo != null) {
             simpleTelemetry.addData("Pusher Servo Position", servo.getPosition());
         }
@@ -62,17 +62,17 @@ public class Feeder implements SubsystemBase, MotorBasicActions {
 
     private void applyServoPosition() {
         if (servo == null) return;
-        double targetPos = (currentBallType == BallType.Small) ? POLLEN_SERVO_POS : NECTAR_SERVO_POS;
+        double targetPos = (currentBallSize == BallSize.Small) ? POLLEN_SERVO_POS : NECTAR_SERVO_POS;
         servo.setPosition(targetPos);
     }
 
-    public void setBallType(BallType type) {
-        this.currentBallType = type;
+    public void setBallType(BallSize type) {
+        this.currentBallSize = type;
         applyServoPosition();
     }
 
-    public BallType getCurrentBallType() {
-        return currentBallType;
+    public BallSize getCurrentBallType() {
+        return currentBallSize;
     }
 
     public void tryRunMotorIfReady() {

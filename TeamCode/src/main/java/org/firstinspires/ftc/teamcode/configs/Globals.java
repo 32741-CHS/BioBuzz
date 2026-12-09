@@ -5,6 +5,7 @@ import com.bylazar.configurables.annotations.Configurable;
 import com.bylazar.telemetry.PanelsTelemetry;
 import com.bylazar.telemetry.TelemetryManager;
 
+import org.firstinspires.ftc.teamcode.subsystems.colour_sensors.BallColor;
 import org.firstinspires.ftc.teamcode.utils.SimpleTelemetry;
 
 @Configurable
@@ -59,7 +60,7 @@ public class Globals {
     // 22mm inward = pollen
     // 0mm inward = nectar
     // Feeder
-    public static final org.firstinspires.ftc.teamcode.configs.NectarColorEnum NectarColor = NectarColorEnum.Red;
+    public static final BallColor NectarColor = BallColor.Red;
     /// Misc
     public static final double INCHES_TO_METERS = 0.0254;
     public static boolean fieldCentricDriving = false;
