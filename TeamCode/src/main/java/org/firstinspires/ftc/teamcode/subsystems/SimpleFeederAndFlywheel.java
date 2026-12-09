@@ -12,8 +12,8 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.configs.BotHardware;
+import org.firstinspires.ftc.teamcode.subsystem_interfaces.SubsystemBase;
 import org.firstinspires.ftc.teamcode.utils.Ballistics;
-import org.firstinspires.ftc.teamcode.utils.SubsystemBase;
 
 public class SimpleFeederAndFlywheel implements SubsystemBase {
     public boolean isFlywheelIdled = false;

@@ -9,8 +9,8 @@ import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.configs.BotHardware;
 import org.firstinspires.ftc.teamcode.configs.Globals;
+import org.firstinspires.ftc.teamcode.subsystem_interfaces.SubsystemBase;
 import org.firstinspires.ftc.teamcode.utils.MotorBasicActions;
-import org.firstinspires.ftc.teamcode.utils.SubsystemBase;
 
 @Configurable
 public class Feeder implements SubsystemBase, MotorBasicActions {

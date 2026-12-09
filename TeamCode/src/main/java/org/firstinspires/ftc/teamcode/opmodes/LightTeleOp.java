@@ -22,8 +22,6 @@ public class LightTeleOp extends OpMode {
 
     @Override
     public void init() {
-        simpleTelemetry.registerFtcTelemetry(telemetry);
-
         // Pass all subsystems into the handler
         allSubsystems = new SubsystemHandler(
                 telemetry,

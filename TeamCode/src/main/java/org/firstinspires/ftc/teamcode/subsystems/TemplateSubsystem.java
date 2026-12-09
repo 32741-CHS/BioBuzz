@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.subsystems;
 import com.bylazar.configurables.annotations.Configurable;
 
 import org.firstinspires.ftc.teamcode.configs.BotHardware;
-import org.firstinspires.ftc.teamcode.utils.SubsystemBase;
+import org.firstinspires.ftc.teamcode.subsystem_interfaces.SubsystemBase;
 
 @Configurable
 public class TemplateSubsystem implements SubsystemBase {
