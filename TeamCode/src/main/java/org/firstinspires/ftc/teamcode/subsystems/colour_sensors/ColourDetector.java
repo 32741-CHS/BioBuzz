@@ -10,8 +10,10 @@ import com.bylazar.configurables.annotations.Configurable;
 
 import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
 import org.firstinspires.ftc.robotcore.internal.camera.calibration.CameraCalibration;
+import org.firstinspires.ftc.teamcode.configs.BallType;
 import org.firstinspires.ftc.teamcode.configs.BotHardware;
 import org.firstinspires.ftc.teamcode.configs.Globals;
+import org.firstinspires.ftc.teamcode.configs.NectarColorEnum;
 import org.firstinspires.ftc.teamcode.subsystem_interfaces.SubsystemBase;
 import org.firstinspires.ftc.teamcode.utils.Vector2D;
 import org.firstinspires.ftc.vision.VisionPortal;
@@ -62,27 +64,27 @@ public final class ColourDetector implements SubsystemBase {
     }
 
     // this assumes balls are in the middle of the webcam
-    public Globals.BallType getBallType(WebcamName insideCam) {
+    public BallType getBallType(WebcamName insideCam) {
         Vector2D coord = new Vector2D(0.5, 0.5);
         int color = getRGB(insideCam, coord);
         if ((Color.green(color) + Color.blue(color)) / 2.0f >= PollenThreshold) {
             simpleTelemetry.addData("ColourDetector Ball Type", "Small");
-            return Globals.BallType.Small;
+            return BallType.Small;
         }
 
-        if (Globals.NectarColor == Globals.NectarColorEnum.Red) {
+        if (Globals.NectarColor == NectarColorEnum.Red) {
             if (Color.red(color) >= NectarThreshold) {
                 simpleTelemetry.addData("ColourDetector Ball Type", "Big");
-                return Globals.BallType.Big;
+                return BallType.Big;
             }
-        } else if (Globals.NectarColor == Globals.NectarColorEnum.Blue) {
+        } else if (Globals.NectarColor == NectarColorEnum.Blue) {
             if (Color.blue(color) >= NectarThreshold) {
                 simpleTelemetry.addData("ColourDetector Ball Type", "Big");
-                return Globals.BallType.Big;
+                return BallType.Big;
             }
         }
 
-        return Globals.BallType.None;
+        return BallType.None;
     }
 
     // coord should be from (1, 1) to (0, 0) aka it takes percentages

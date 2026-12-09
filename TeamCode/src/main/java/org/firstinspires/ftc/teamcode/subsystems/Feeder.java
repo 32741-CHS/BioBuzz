@@ -7,8 +7,8 @@ import com.bylazar.configurables.annotations.Configurable;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
 
+import org.firstinspires.ftc.teamcode.configs.BallType;
 import org.firstinspires.ftc.teamcode.configs.BotHardware;
-import org.firstinspires.ftc.teamcode.configs.Globals;
 import org.firstinspires.ftc.teamcode.subsystem_interfaces.SubsystemBase;
 import org.firstinspires.ftc.teamcode.subsystems.flywheels.AdvancedFlywheel;
 import org.firstinspires.ftc.teamcode.utils.MotorBasicActions;
@@ -24,9 +24,9 @@ public class Feeder implements SubsystemBase, MotorBasicActions {
     private DcMotor feeder;
     private Servo servo;
     // private WebcamName insideCam;
-    private Globals.BallType currentBallType = Globals.BallType.Big;
+    private BallType currentBallType = BallType.Big;
 
-    public Feeder(AdvancedFlywheel advancedFlywheel/*, ColourDetector colourDetector*/) {
+    public Feeder(AdvancedFlywheel advancedFlywheel) {
         this.advancedFlywheel = advancedFlywheel;
         // this.colourDetector = colourDetector;
     }
@@ -62,16 +62,16 @@ public class Feeder implements SubsystemBase, MotorBasicActions {
 
     private void applyServoPosition() {
         if (servo == null) return;
-        double targetPos = (currentBallType == Globals.BallType.Small) ? POLLEN_SERVO_POS : NECTAR_SERVO_POS;
+        double targetPos = (currentBallType == BallType.Small) ? POLLEN_SERVO_POS : NECTAR_SERVO_POS;
         servo.setPosition(targetPos);
     }
 
-    public void setBallType(Globals.BallType type) {
+    public void setBallType(BallType type) {
         this.currentBallType = type;
         applyServoPosition();
     }
 
-    public Globals.BallType getCurrentBallType() {
+    public BallType getCurrentBallType() {
         return currentBallType;
     }
 

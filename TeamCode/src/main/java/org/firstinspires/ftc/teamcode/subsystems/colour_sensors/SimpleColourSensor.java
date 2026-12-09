@@ -5,8 +5,8 @@ import static org.firstinspires.ftc.teamcode.configs.Globals.simpleTelemetry;
 import com.bylazar.camerastream.PanelsCameraStream;
 import com.bylazar.configurables.annotations.Configurable;
 
+import org.firstinspires.ftc.teamcode.configs.BallType;
 import org.firstinspires.ftc.teamcode.configs.BotHardware;
-import org.firstinspires.ftc.teamcode.configs.Globals;
 import org.firstinspires.ftc.teamcode.subsystem_interfaces.SubsystemBase;
 import org.firstinspires.ftc.vision.VisionPortal;
 import org.firstinspires.ftc.vision.opencv.ImageRegion;
@@ -46,15 +46,15 @@ public class SimpleColourSensor implements SubsystemBase {
         simpleTelemetry.addData("CamColourSensor", "Colour Classified: " + result.closestSwatch.toString());
     }
 
-    public Globals.BallType getBallType() {
+    public BallType getBallType() {
         switch (result.closestSwatch) {
             case RED:
             case BLUE:
-                return Globals.BallType.Big;
+                return BallType.Big;
             case YELLOW:
-                return Globals.BallType.Small;
+                return BallType.Small;
             default:
-                return Globals.BallType.None;
+                return BallType.None;
         }
 
     }

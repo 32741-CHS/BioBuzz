@@ -59,7 +59,7 @@ public class Globals {
     // 22mm inward = pollen
     // 0mm inward = nectar
     // Feeder
-    public static final NectarColorEnum NectarColor = NectarColorEnum.Red;
+    public static final org.firstinspires.ftc.teamcode.configs.NectarColorEnum NectarColor = NectarColorEnum.Red;
     /// Misc
     public static final double INCHES_TO_METERS = 0.0254;
     public static boolean fieldCentricDriving = false;
@@ -70,17 +70,5 @@ public class Globals {
     public static double
             SERVO_BIG_BALL = 0,
             SERVO_SMALL_BALL = 1;
-
-    /// Ball colors & Detection
-    public enum NectarColorEnum {
-        Red,
-        Blue
-    }
-
-    public enum BallType {
-        Big,
-        Small,
-        None
-    }
 
 }
