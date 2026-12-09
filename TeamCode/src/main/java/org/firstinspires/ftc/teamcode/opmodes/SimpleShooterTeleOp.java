@@ -8,12 +8,12 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.configs.BotHardware;
 import org.firstinspires.ftc.teamcode.configs.StandardKeyBinds;
-import org.firstinspires.ftc.teamcode.subsystems.AdvancedFlywheel;
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.subsystems.GamepadWrapper;
-import org.firstinspires.ftc.teamcode.subsystems.GoalTrackerSimple;
-import org.firstinspires.ftc.teamcode.subsystems.SimpleFeederAndFlywheel;
 import org.firstinspires.ftc.teamcode.subsystems.SubsystemHandler;
+import org.firstinspires.ftc.teamcode.subsystems.flywheels.AdvancedFlywheel;
+import org.firstinspires.ftc.teamcode.subsystems.flywheels.SimpleFeederAndFlywheel;
+import org.firstinspires.ftc.teamcode.subsystems.goal_trackers.GoalTrackerSimple;
 
 @TeleOp(name = "Simple Shooter TeleOp")
 public class SimpleShooterTeleOp extends OpMode {

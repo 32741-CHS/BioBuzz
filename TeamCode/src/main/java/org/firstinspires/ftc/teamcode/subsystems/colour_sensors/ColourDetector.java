@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.subsystems;
+package org.firstinspires.ftc.teamcode.subsystems.colour_sensors;
 
 import static org.firstinspires.ftc.teamcode.configs.Globals.simpleTelemetry;
 

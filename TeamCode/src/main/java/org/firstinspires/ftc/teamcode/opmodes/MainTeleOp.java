@@ -8,13 +8,13 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.configs.BotHardware;
 import org.firstinspires.ftc.teamcode.configs.StandardKeyBinds;
-import org.firstinspires.ftc.teamcode.subsystems.AdvancedFlywheel;
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.subsystems.Feeder;
 import org.firstinspires.ftc.teamcode.subsystems.GamepadWrapper;
-import org.firstinspires.ftc.teamcode.subsystems.GoalTracker;
 import org.firstinspires.ftc.teamcode.subsystems.SubsystemHandler;
-import org.firstinspires.ftc.teamcode.subsystems.Turret;
+import org.firstinspires.ftc.teamcode.subsystems.flywheels.AdvancedFlywheel;
+import org.firstinspires.ftc.teamcode.subsystems.goal_trackers.GoalTracker;
+import org.firstinspires.ftc.teamcode.subsystems.turrets.Turret;
 
 @TeleOp(name = "(Main) BioBuzz TeleOp")
 public class MainTeleOp extends OpMode {

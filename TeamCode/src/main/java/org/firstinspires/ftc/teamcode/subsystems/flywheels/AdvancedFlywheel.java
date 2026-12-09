@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.subsystems;
+package org.firstinspires.ftc.teamcode.subsystems.flywheels;
 
 import static org.firstinspires.ftc.teamcode.configs.Globals.AERODYNAMIC_DRAG;
 import static org.firstinspires.ftc.teamcode.configs.Globals.BALL_GENERAL_MASS;

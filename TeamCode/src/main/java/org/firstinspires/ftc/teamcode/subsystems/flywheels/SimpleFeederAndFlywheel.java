@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.subsystems;
+package org.firstinspires.ftc.teamcode.subsystems.flywheels;
 
 import static org.firstinspires.ftc.teamcode.configs.Globals.FEEDER_POWER;
 import static org.firstinspires.ftc.teamcode.configs.Globals.FLYWHEEL_ERROR_TOL;
@@ -13,6 +13,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.configs.BotHardware;
 import org.firstinspires.ftc.teamcode.subsystem_interfaces.SubsystemBase;
+import org.firstinspires.ftc.teamcode.subsystems.goal_trackers.GoalTrackerSimple;
 import org.firstinspires.ftc.teamcode.utils.Ballistics;
 
 public class SimpleFeederAndFlywheel implements SubsystemBase {
