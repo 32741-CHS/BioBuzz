@@ -1,17 +1,19 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
+import static org.firstinspires.ftc.teamcode.configs.Globals.GOBILDA_5203_6000RPM;
 import static org.firstinspires.ftc.teamcode.configs.Globals.SERVO_SMALL_BALL;
 import static org.firstinspires.ftc.teamcode.configs.Globals.simpleTelemetry;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 
 import org.firstinspires.ftc.teamcode.configs.BotHardware;
 import org.firstinspires.ftc.teamcode.configs.StandardKeyBinds;
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.subsystems.GamepadWrapper;
 import org.firstinspires.ftc.teamcode.subsystems.SubsystemHandler;
-import org.firstinspires.ftc.teamcode.subsystems.flywheels.AdvancedFlywheel;
+import org.firstinspires.ftc.teamcode.subsystems.flywheels.NoAirFlywheel;
 import org.firstinspires.ftc.teamcode.subsystems.flywheels.SimpleFeederAndFlywheel;
 import org.firstinspires.ftc.teamcode.subsystems.goal_trackers.GoalTrackerSimple;
 
@@ -22,7 +24,7 @@ public class SimpleShooterTeleOp extends OpMode {
     private Drivetrain drivetrain;
     private GoalTrackerSimple goalTrackerSimple;
     private SimpleFeederAndFlywheel simpleFeederAndFlywheel;
-    private AdvancedFlywheel fancyAdvancedFlywheel;
+    private NoAirFlywheel fancyAdvancedFlywheel;
 
 
     @Override
@@ -38,7 +40,7 @@ public class SimpleShooterTeleOp extends OpMode {
                 (drivetrain = new Drivetrain(0, 0, 0)),
                 (goalTrackerSimple = new GoalTrackerSimple()),
                 // (simpleFeederAndFlywheel = new SimpleFeederAndFlywheel(goalTrackerSimple)),
-                (fancyAdvancedFlywheel = new AdvancedFlywheel())
+                (fancyAdvancedFlywheel = new NoAirFlywheel(goalTrackerSimple))
         );
 
         drivetrain.bindToGamepad(driverGamepad); // Passing gamepad should be avoided as much as possible...
@@ -58,13 +60,14 @@ public class SimpleShooterTeleOp extends OpMode {
 
         allSubsystems.update();
 
-        fancyAdvancedFlywheel.changeGoal(goalTrackerSimple.getDistance(), goalTrackerSimple.getZHeading());
+//        fancyAdvancedFlywheel.changeGoal(goalTrackerSimple.getDistance(), goalTrackerSimple.getXRadians());
 
-        drivetrain.turnInput(goalTrackerSimple.getXHeading());
+        drivetrain.turnInput(goalTrackerSimple.getXRadians());
 
         /// Telemetry
+        simpleTelemetry.addData("Actual Motor RPS", ((DcMotorEx) botHardware.flywheel).getVelocity() / GOBILDA_5203_6000RPM);
         simpleTelemetry.addData("[GoalTrackerSimple] getDistance", goalTrackerSimple.getDistance());
-        simpleTelemetry.addData("[GoalTrackerSimple] getXHeading", goalTrackerSimple.getXHeading());
+        simpleTelemetry.addData("[GoalTrackerSimple] getXRadians()", goalTrackerSimple.getXRadians());
 
     }
 }
