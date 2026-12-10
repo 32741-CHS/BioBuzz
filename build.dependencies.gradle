@@ -20,7 +20,7 @@ dependencies {
     // Stuff For Panels -- Eric
     // Updated and safe. Note, no sloth version of panels because panels
     // is now sloth ready.
-    implementation 'com.bylazar:fullpanels:1.0.18'
+    implementation 'com.bylazar:fullpanels:1.0.20' // Check if this works.
 //    implementation 'com.bylazar:camerastream:1.0.2'
 
     // Stuff for pedro pathing
