@@ -84,7 +84,7 @@ public class BotHardware {
         if (brDrive != null) configMotor(brDrive, dirF, brake, noEn);
 //        if (turret != null) configMotor(turret, dirF, brake, noEn);
         if (flywheel != null)
-            configMotor(flywheel, dirF, roll, true, new PIDFCoefficients(Globals.flywheelKP, 0, 0, Globals.flywheelKF));
+            configMotor(flywheel, dirF, roll, true, new PIDFCoefficients(Globals.flywheelKP, 0.0001, 0, Globals.flywheelKF));
         if (feeder != null) configMotor(feeder, dirR, brake, noEn);
         if (intake != null) configMotor(intake, dirR, brake, noEn);
     }

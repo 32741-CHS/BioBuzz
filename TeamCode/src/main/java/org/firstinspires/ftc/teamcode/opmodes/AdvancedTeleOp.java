@@ -16,8 +16,8 @@ import org.firstinspires.ftc.teamcode.subsystems.flywheels.AdvancedFlywheel;
 import org.firstinspires.ftc.teamcode.subsystems.goal_trackers.GoalTrackerAdvanced;
 import org.firstinspires.ftc.teamcode.subsystems.turrets.Turret;
 
-@TeleOp(name = "(Main) BioBuzz TeleOp")
-public class MainTeleOp extends OpMode {
+@TeleOp(name = "(Advanced) BioBuzz TeleOp")
+public class AdvancedTeleOp extends OpMode {
     private final PoseFactory poseFactory = PoseFactory.degrees();
     // EXAMPLE starting position. Replace with your actual position.
     GamepadWrapper driverGamepad, shooterGamepad;

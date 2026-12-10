@@ -52,6 +52,7 @@ public class LightTeleOp extends OpMode {
         /// Telemetry
         simpleTelemetry.addData("[drivetrain] Heading DEGREES", Math.toDegrees(drivetrain.getHeading()));
         simpleTelemetry.addData("FLYWHEEL_POWER", Globals.FLYWHEEL_POWER);
+
     }
 
 }

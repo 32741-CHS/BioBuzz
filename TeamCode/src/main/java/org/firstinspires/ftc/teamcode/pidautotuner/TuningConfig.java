@@ -11,29 +11,11 @@ import com.bylazar.configurables.annotations.Configurable;
 public final class TuningConfig {
 
     /**
-     * The name of the motor in your hardware configuration, e.g. "flywheel" or "arm".
-     */
-    public static final String MOTOR_NAME = "motor";
-
-    // ---- Hardware ------------------------------------------------------
-    /**
-     * Set true if positive power should move the mechanism toward a *lower* encoder reading.
-     */
-    public static final boolean REVERSED = false;
-    /**
-     * Magnitude of the relay (bang-bang) output, from 0 to 1. Pick the
-     * smallest value that reliably overcomes friction/gravity and produces a
-     * clean oscillation. 0.3-0.7 is typical. Too high can be violent or
-     * unsafe for position mechanisms (arms/lifts) -- start low and increase
-     * if the mechanism doesn't oscillate.
-     */
-    public static final double RELAY_AMPLITUDE = 0.5;
-
-    // ---- Relay test tuning ---------------------------------------------
-    /**
      * Number of full oscillation cycles to average for the Ku/Tu calculation.
      */
     public static final int CYCLES_TO_COLLECT = 6;
+
+    // ---- Hardware ------------------------------------------------------
     /**
      * Number of initial cycles to discard while the oscillation settles.
      */
@@ -42,13 +24,13 @@ public final class TuningConfig {
      * Safety timeout for the relay test, in seconds, in case the system never oscillates.
      */
     public static final double RELAY_TEST_TIMEOUT_S = 15.0;
+
+    // ---- Relay test tuning ---------------------------------------------
     /**
      * Target position for the position PID tuner, in encoder ticks relative
      * to the position the motor is at when the OpMode starts.
      */
     public static final double POSITION_TARGET_TICKS = 400;
-
-    // ---- Position tuner specific ----------------------------------------
     /**
      * Hysteresis band for the position relay test, in encoder ticks. The
      * relay switches once the measured position crosses
@@ -56,14 +38,6 @@ public final class TuningConfig {
      * see rapid chatter instead of a clean oscillation.
      */
     public static final double POSITION_HYSTERESIS_TICKS = 10;
-    /**
-     * Target velocity for the velocity PIDF tuner, in encoder ticks per second.
-     * Pick a value representative of where you'll actually run the mechanism
-     * (e.g. your flywheel's shooting speed).
-     */
-    public static final double VELOCITY_TARGET_TICKS_PER_SEC = 1500;
-
-    // ---- Velocity (PIDF) tuner specific -----------------------------------
     /**
      * Hysteresis band for the velocity relay test, in ticks/sec.
      */
@@ -74,10 +48,36 @@ public final class TuningConfig {
      * steady-state velocity is recorded.
      */
     public static final double[] FEEDFORWARD_TEST_POWERS = {0.5, 0.75, 1.0};
+
+    // ---- Position tuner specific ----------------------------------------
     /**
      * How long to hold each feedforward test power before sampling, in seconds.
      */
     public static final double FEEDFORWARD_SETTLE_TIME_S = 1.5;
+    /**
+     * Target velocity for the velocity PIDF tuner, in encoder ticks per second.
+     * Pick a value representative of where you'll actually run the mechanism
+     * (e.g. your flywheel's shooting speed).
+     */
+    public static double VELOCITY_TARGET_TICKS_PER_SEC = 1500;
+
+    // ---- Velocity (PIDF) tuner specific -----------------------------------
+    /**
+     * Set true if positive power should move the mechanism toward a *lower* encoder reading.
+     */
+    public static boolean REVERSED = false;
+    /**
+     * Magnitude of the relay (bang-bang) output, from 0 to 1. Pick the
+     * smallest value that reliably overcomes friction/gravity and produces a
+     * clean oscillation. 0.3-0.7 is typical. Too high can be violent or
+     * unsafe for position mechanisms (arms/lifts) -- start low and increase
+     * if the mechanism doesn't oscillate.
+     */
+    public static double RELAY_AMPLITUDE = 0.5;
+    /**
+     * The name of the motor in your hardware configuration, e.g. "flywheel" or "arm".
+     */
+    public static String MOTOR_NAME = "motor";
 
     private TuningConfig() {
     }
