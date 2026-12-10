@@ -4,11 +4,14 @@ public interface ColourSensor {
     default BallSize ballSize() {
         BallSize returnVal = BallSize.None;
         if (isRedBall()) returnVal = BallSize.Big;
+        if (isBlueBall()) returnVal = BallSize.Big;
         if (isYellowBall()) returnVal = BallSize.Small;
         return returnVal;
     }
 
     boolean isRedBall();
+
+    boolean isBlueBall();
 
     boolean isYellowBall();
 
@@ -18,6 +21,7 @@ public interface ColourSensor {
         if (isYellowBall()) returnVal = BallColor.Blue;
         return returnVal;
     }
+
 
 }
 

@@ -50,6 +50,10 @@ public class FtcColourSensor implements SubsystemBase, ColourSensor {
         return result.closestSwatch == PredominantColorProcessor.Swatch.RED;
     }
 
+    public boolean isBlueBall() {
+        return result.closestSwatch == PredominantColorProcessor.Swatch.BLUE;
+    }
+
     @Override
     public boolean isYellowBall() {
         return result.closestSwatch == PredominantColorProcessor.Swatch.YELLOW;
