@@ -13,7 +13,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Feeder;
 import org.firstinspires.ftc.teamcode.subsystems.GamepadWrapper;
 import org.firstinspires.ftc.teamcode.subsystems.SubsystemHandler;
 import org.firstinspires.ftc.teamcode.subsystems.flywheels.AdvancedFlywheel;
-import org.firstinspires.ftc.teamcode.subsystems.goal_trackers.GoalTracker;
+import org.firstinspires.ftc.teamcode.subsystems.goal_trackers.GoalTrackerAdvanced;
 import org.firstinspires.ftc.teamcode.subsystems.turrets.Turret;
 
 @TeleOp(name = "(Main) BioBuzz TeleOp")
@@ -27,7 +27,7 @@ public class MainTeleOp extends OpMode {
     private AdvancedFlywheel advancedFlywheel;
     // private ColourDetector colourDetector;
     private Turret turret;
-    private GoalTracker goaltracker;
+    private GoalTrackerAdvanced goaltracker;
 
     @Override
     public void init() {
@@ -37,7 +37,7 @@ public class MainTeleOp extends OpMode {
                 telemetry,
                 (botHardware = new BotHardware(hardwareMap)),
                 // (colourDetector = new ColourDetector()),
-                (goaltracker = new GoalTracker()),
+                (goaltracker = new GoalTrackerAdvanced()),
                 (driverGamepad = GamepadWrapper.newDriverGamepad(gamepad1)),
                 (shooterGamepad = GamepadWrapper.newOperatorGamepad(gamepad2)),
                 (drivetrain = new Drivetrain(0, 0, 0)),

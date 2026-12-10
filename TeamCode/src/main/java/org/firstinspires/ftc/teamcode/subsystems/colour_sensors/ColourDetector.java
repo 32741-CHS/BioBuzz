@@ -22,18 +22,20 @@ import java.util.HashMap;
 import java.util.Map;
 
 @Configurable
-public final class ColourDetector implements SubsystemBase {
+public final class ColourDetector implements SubsystemBase, ColourSensor {
     // config
     public static double NectarThreshold = 200.0;
     public static double PollenThreshold = 150.0;
     private final Map<WebcamName, PixelProcessor> processors = new HashMap<>();
     private final Map<WebcamName, VisionPortal> portals = new HashMap<>();
+    private WebcamName insideCam;
 
     // always be sure to call this when possible
     // takes varargs (cam1, cam2, cam3) and not an array
 
     @Override
     public void init(BotHardware botHardware) {
+        insideCam = botHardware.insideCam;
         WebcamName[] cams = {botHardware.insideCam};
 
         if (cams == null) return;
@@ -61,32 +63,15 @@ public final class ColourDetector implements SubsystemBase {
 
     }
 
-    // this assumes balls are in the middle of the webcam
-    public BallSize getBallType(WebcamName insideCam) {
-        Vector2D coord = new Vector2D(0.5, 0.5);
-        int color = getRGB(insideCam, coord);
-        if ((Color.green(color) + Color.blue(color)) / 2.0f >= PollenThreshold) {
-            simpleTelemetry.addData("ColourDetector Ball Type", "Small");
-            return BallSize.Small;
-        }
-
-        if (Globals.NectarColor == BallColor.Red) {
-            if (Color.red(color) >= NectarThreshold) {
-                simpleTelemetry.addData("ColourDetector Ball Type", "Big");
-                return BallSize.Big;
-            }
-        } else if (Globals.NectarColor == BallColor.Blue) {
-            if (Color.blue(color) >= NectarThreshold) {
-                simpleTelemetry.addData("ColourDetector Ball Type", "Big");
-                return BallSize.Big;
-            }
-        }
-
-        return BallSize.None;
+    @Override
+    public boolean isRedBall() {
+        int color = getRGB(insideCam);
+        return (Globals.NectarColor == BallColor.Red) & (Color.red(color) >= NectarThreshold);
     }
 
     // coord should be from (1, 1) to (0, 0) aka it takes percentages
-    public int getRGB(WebcamName cam, Vector2D coord) {
+    private int getRGB(WebcamName cam) {
+        Vector2D coord = new Vector2D(0.5, 0.5);
         if (cam == null || coord == null) {
             return Color.BLACK;
         }
@@ -102,13 +87,16 @@ public final class ColourDetector implements SubsystemBase {
         return proc.getLastColor();
     }
 
-    public void close() {
-        for (VisionPortal portal : portals.values()) {
-            portal.close();
-        }
+    @Override
+    public boolean isBlueBall() {
+        int color = getRGB(insideCam);
+        return (Globals.NectarColor == BallColor.Blue) & (Color.blue(color) >= NectarThreshold);
+    }
 
-        portals.clear();
-        processors.clear();
+    @Override
+    public boolean isYellowBall() {
+        int color = getRGB(insideCam);
+        return (Color.green(color) + Color.blue(color)) / 2.0f >= PollenThreshold;
     }
 
     private static class PixelProcessor implements VisionProcessor {

@@ -15,7 +15,7 @@ import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
 import org.firstinspires.ftc.vision.apriltag.AprilTagSingleDetection;
 
 @Configurable
-public class GoalTrackerSimple implements SubsystemBase {
+public class GoalTrackerSimple implements SubsystemBase, GoalTracker {
     private AprilTagProcessor aprilTag;
     private VisionPortal visionPortal;
     private double distanceToGoal = Double.NaN;
@@ -78,7 +78,7 @@ public class GoalTrackerSimple implements SubsystemBase {
         xHeading = Math.toRadians(best.ftcPose.bearing);
         zHeading = Math.toRadians(best.ftcPose.elevation);
 
-        simpleTelemetry.addData("GoalTracker Distance", distanceToGoal);
+        simpleTelemetry.addData("GoalTrackerAdvanced Distance", distanceToGoal);
     }
 
     private String getTagName(AprilTagDetection detection) {
@@ -96,11 +96,11 @@ public class GoalTrackerSimple implements SubsystemBase {
         return distanceToGoal;
     }
 
-    public double getXHeading() {
+    public double getXRadians() {
         return xHeading;
     }
 
-    public double getZHeading() {
+    public double getZRadians() {
         return zHeading;
     }
 }
