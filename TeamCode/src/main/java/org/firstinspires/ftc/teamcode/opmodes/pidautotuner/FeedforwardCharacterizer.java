@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.pidautotuner;
+package org.firstinspires.ftc.teamcode.opmodes.pidautotuner;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,7 +27,7 @@ public class FeedforwardCharacterizer {
      * power level tested, after the velocity has settled (e.g. after running
      * at that power for ~1-2 seconds).
      *
-     * @param power              open-loop motor power applied, e.g. 0.5, 0.75, 1.0
+     * @param power               open-loop motor power applied, e.g. 0.5, 0.75, 1.0
      * @param steadyStateVelocity the resulting steady-state velocity, in the
      *                            same units (ticks/sec) the controller's
      *                            target velocity will be specified in

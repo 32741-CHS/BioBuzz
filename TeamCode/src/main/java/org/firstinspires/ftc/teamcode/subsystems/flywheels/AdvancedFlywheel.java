@@ -23,7 +23,7 @@ import org.firstinspires.ftc.teamcode.configs.BotHardware;
 import org.firstinspires.ftc.teamcode.utils.SubsystemBase;
 
 @Configurable
-public class AdvancedFlywheel implements SubsystemBase {
+public class AdvancedFlywheel implements SubsystemBase, Flywheel {
     private static final double CameraDisplacementX = 0.06;
     private static final double CameraHeight = 0.37;
     private static final double HeightFromAprilTag = 0.15; // tweak if not good
@@ -68,7 +68,7 @@ public class AdvancedFlywheel implements SubsystemBase {
     public void update() {
         if (useDynamicSpeed) UpdateDynamicRPS();
 
-        flywheel.setVelocity(canSpinFlywheel ? desiredFlywheelRPS * 28.0 : 0);
+        flywheel.setVelocity(canSpinFlywheel ? desiredFlywheelRPS * GOBILDA_5203_6000RPM : 0);
 
         panelsGraph.addData("AdvancedFlywheel Vel", canSpinFlywheel ? desiredFlywheelRPS * GOBILDA_5203_6000RPM : 0);
         panelsGraph.addData("AdvancedFlywheel RPS", getFlywheelRPS());
@@ -182,12 +182,18 @@ public class AdvancedFlywheel implements SubsystemBase {
         return getFlywheelRPS() - desiredFlywheelRPS;
     }
 
-    public void runFlywheel() {
-
-    }
 
     public boolean isReadyForFeed() {
         return Math.abs(getFlywheelErrorRPS()) <= FLYWHEEL_ERROR_TOL;
     }
 
+    @Override
+    public double getTargetRPS() {
+        return desiredFlywheelRPS;
+    }
+
+    @Override
+    public double getRealRPS() {
+        return flywheel.getVelocity() * GOBILDA_5203_6000RPM;
+    }
 }

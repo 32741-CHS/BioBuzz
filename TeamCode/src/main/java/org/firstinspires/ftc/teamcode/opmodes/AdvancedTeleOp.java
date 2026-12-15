@@ -14,7 +14,7 @@ import org.firstinspires.ftc.teamcode.subsystems.GamepadWrapper;
 import org.firstinspires.ftc.teamcode.subsystems.SubsystemHandler;
 import org.firstinspires.ftc.teamcode.subsystems.flywheels.AdvancedFlywheel;
 import org.firstinspires.ftc.teamcode.subsystems.goal_trackers.GoalTrackerAdvanced;
-import org.firstinspires.ftc.teamcode.subsystems.turrets.Turret;
+import org.firstinspires.ftc.teamcode.subsystems.turrets.TurretAdvanced;
 
 @TeleOp(name = "(Advanced) BioBuzz TeleOp")
 public class AdvancedTeleOp extends OpMode {
@@ -26,7 +26,7 @@ public class AdvancedTeleOp extends OpMode {
     private Drivetrain drivetrain;
     private AdvancedFlywheel advancedFlywheel;
     // private ColourDetector colourDetector;
-    private Turret turret;
+    private TurretAdvanced turretAdvanced;
     private GoalTrackerAdvanced goaltracker;
 
     @Override
@@ -42,7 +42,7 @@ public class AdvancedTeleOp extends OpMode {
                 (shooterGamepad = GamepadWrapper.newOperatorGamepad(gamepad2)),
                 (drivetrain = new Drivetrain(0, 0, 0)),
 
-                (turret = new Turret(drivetrain)),
+                (turretAdvanced = new TurretAdvanced(drivetrain)),
                 (advancedFlywheel = new AdvancedFlywheel(/*, colourDetector*/)),
                 (feeder = new Feeder(advancedFlywheel/*, colourDetector*/))
         );
@@ -66,21 +66,21 @@ public class AdvancedTeleOp extends OpMode {
                 Math.toDegrees(drivetrain.getHeading())
         );
 
-        // AdvancedFlywheel & Turret
+        // AdvancedFlywheel & TurretAdvanced
         if (goaltracker.getBest() != null) {
             double distanceToGoal = goaltracker.getDistance();
             double xRadians = goaltracker.getXRadians();
             double zRadians = goaltracker.getZRadians();
-            if (turret != null) {
-                turret.setHasGoal(true);
-                turret.changeGoal(distanceToGoal, xRadians, zRadians);
+            if (turretAdvanced != null) {
+                turretAdvanced.setHasGoal(true);
+                turretAdvanced.changeGoal(distanceToGoal, xRadians, zRadians);
             }
             if (advancedFlywheel != null) {
                 advancedFlywheel.changeGoal(distanceToGoal, zRadians);
             }
         } else {
-            if (turret != null) {
-                turret.setHasGoal(false);
+            if (turretAdvanced != null) {
+                turretAdvanced.setHasGoal(false);
             }
         }
     }

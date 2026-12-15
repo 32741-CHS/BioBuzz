@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.pidautotuner;
+package org.firstinspires.ftc.teamcode.configs;
 
 import com.bylazar.configurables.annotations.Configurable;
 
@@ -8,7 +8,7 @@ import com.bylazar.configurables.annotations.Configurable;
  * just by changing this file.
  */
 @Configurable
-public final class TuningConfig {
+public final class AutoTunerConfig {
 
     /**
      * Number of full oscillation cycles to average for the Ku/Tu calculation.
@@ -79,6 +79,6 @@ public final class TuningConfig {
      */
     public static String MOTOR_NAME = "motor";
 
-    private TuningConfig() {
+    private AutoTunerConfig() {
     }
 }

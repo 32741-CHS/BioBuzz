@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.pidautotuner;
+package org.firstinspires.ftc.teamcode.opmodes.pidautotuner;
 
 /**
  * A generic PIDF controller, decoupled from any FTC SDK classes so it can be
@@ -21,10 +21,14 @@ public class PIDFController {
     private double kD;
     private double kF;
 
-    /** Optional clamp applied to the integral accumulator to prevent windup. */
+    /**
+     * Optional clamp applied to the integral accumulator to prevent windup.
+     */
     private double integralSumMax = Double.POSITIVE_INFINITY;
 
-    /** Optional clamp applied to the final output (e.g. motor power is [-1, 1]). */
+    /**
+     * Optional clamp applied to the final output (e.g. motor power is [-1, 1]).
+     */
     private double outputMin = -1.0;
     private double outputMax = 1.0;
 
@@ -59,7 +63,9 @@ public class PIDFController {
         this.outputMax = max;
     }
 
-    /** Resets the integral accumulator and derivative history. Call this whenever the target changes. */
+    /**
+     * Resets the integral accumulator and derivative history. Call this whenever the target changes.
+     */
     public void reset() {
         errorSum = 0.0;
         lastError = 0.0;
@@ -69,8 +75,8 @@ public class PIDFController {
     /**
      * Computes the controller output.
      *
-     * @param target          desired position or velocity
-     * @param measurement     current measured position or velocity
+     * @param target           desired position or velocity
+     * @param measurement      current measured position or velocity
      * @param timestampSeconds monotonically increasing timestamp, in seconds
      * @return the control output, clamped to [outputMin, outputMax]
      */
@@ -104,8 +110,19 @@ public class PIDFController {
         return Math.max(min, Math.min(max, value));
     }
 
-    public double getKP() { return kP; }
-    public double getKI() { return kI; }
-    public double getKD() { return kD; }
-    public double getKF() { return kF; }
+    public double getKP() {
+        return kP;
+    }
+
+    public double getKI() {
+        return kI;
+    }
+
+    public double getKD() {
+        return kD;
+    }
+
+    public double getKF() {
+        return kF;
+    }
 }

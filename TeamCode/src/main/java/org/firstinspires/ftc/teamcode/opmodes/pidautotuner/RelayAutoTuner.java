@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.pidautotuner;
+package org.firstinspires.ftc.teamcode.opmodes.pidautotuner;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -32,39 +32,36 @@ public class RelayAutoTuner {
     private final double hysteresis;
     private final int cyclesToCollect;
     private final int cyclesToIgnore;
-
+    private final List<Double> halfPeriods = new ArrayList<>();
+    private final List<Double> extrema = new ArrayList<>();
     private boolean outputHigh = true;
     private double currentExtremum;
     private boolean hasExtremum = false;
-
     private Double lastSwitchTime = null;
-
-    private final List<Double> halfPeriods = new ArrayList<>();
-    private final List<Double> extrema = new ArrayList<>();
 
     /**
      * @param setpoint        the target value to oscillate around (encoder ticks,
-     *                         or ticks/sec for velocity tuning)
+     *                        or ticks/sec for velocity tuning)
      * @param relayAmplitude  the magnitude of the relay output, in motor-power
-     *                         units, e.g. 0.6 means the relay drives the motor
-     *                         to either +0.6 or -0.6. Pick a value large enough
-     *                         to overcome static friction but small enough to
-     *                         be safe -- 0.3 to 0.7 is typical.
+     *                        units, e.g. 0.6 means the relay drives the motor
+     *                        to either +0.6 or -0.6. Pick a value large enough
+     *                        to overcome static friction but small enough to
+     *                        be safe -- 0.3 to 0.7 is typical.
      * @param hysteresis      a small deadband (in the same units as setpoint)
-     *                         around the setpoint that the measurement must
-     *                         cross before the relay switches. This prevents
-     *                         noise from causing chatter. A few encoder ticks
-     *                         (position) or a few ticks/sec (velocity) is
-     *                         typically enough.
+     *                        around the setpoint that the measurement must
+     *                        cross before the relay switches. This prevents
+     *                        noise from causing chatter. A few encoder ticks
+     *                        (position) or a few ticks/sec (velocity) is
+     *                        typically enough.
      * @param cyclesToCollect how many full oscillation cycles to average over
-     *                         once the system has settled into a steady limit
-     *                         cycle. 5-10 is typical.
+     *                        once the system has settled into a steady limit
+     *                        cycle. 5-10 is typical.
      * @param cyclesToIgnore  how many initial cycles to discard while the
-     *                         system transitions from its starting condition
-     *                         into the steady limit cycle. 1-2 is typical.
+     *                        system transitions from its starting condition
+     *                        into the steady limit cycle. 1-2 is typical.
      */
     public RelayAutoTuner(double setpoint, double relayAmplitude, double hysteresis,
-                           int cyclesToCollect, int cyclesToIgnore) {
+                          int cyclesToCollect, int cyclesToIgnore) {
         if (relayAmplitude <= 0) {
             throw new IllegalArgumentException("relayAmplitude must be positive");
         }
@@ -82,8 +79,8 @@ public class RelayAutoTuner {
      * Feed in the latest measurement and timestamp, and get back the relay
      * output to apply. Call this once per control-loop iteration.
      *
-     * @param measurement       the current measured value (same units as setpoint)
-     * @param timestampSeconds  current time in seconds (e.g. from an ElapsedTime)
+     * @param measurement      the current measured value (same units as setpoint)
+     * @param timestampSeconds current time in seconds (e.g. from an ElapsedTime)
      * @return the relay output, either {@code +relayAmplitude} or {@code -relayAmplitude}
      */
     public double update(double measurement, double timestampSeconds) {
@@ -123,15 +120,17 @@ public class RelayAutoTuner {
 
     /**
      * @return true once enough oscillation cycles have been recorded to
-     *         compute a result. A "cycle" = one high half-period + one low
-     *         half-period.
+     * compute a result. A "cycle" = one high half-period + one low
+     * half-period.
      */
     public boolean isFinished() {
         int usableHalfPeriods = (cyclesToCollect + cyclesToIgnore) * 2;
         return halfPeriods.size() >= usableHalfPeriods;
     }
 
-    /** @return how many full oscillation cycles have been recorded so far. */
+    /**
+     * @return how many full oscillation cycles have been recorded so far.
+     */
     public int cyclesCollected() {
         return halfPeriods.size() / 2;
     }

@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.pidautotuner;
+package org.firstinspires.ftc.teamcode.opmodes.pidautotuner;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,7 +23,8 @@ import java.util.List;
  */
 public class ZieglerNicholsCalculator {
 
-    private ZieglerNicholsCalculator() {}
+    private ZieglerNicholsCalculator() {
+    }
 
     /**
      * Produces a set of candidate PID gains. {@code kF} is passed through
@@ -34,7 +35,7 @@ public class ZieglerNicholsCalculator {
      * @param result the output of a completed {@link RelayAutoTuner} test
      * @param kF     feedforward gain to apply to every candidate (0 if not used)
      * @return a list of labeled candidate gain sets, roughly ordered from
-     *         most conservative to most aggressive
+     * most conservative to most aggressive
      */
     public static List<PIDGains> computeCandidates(RelayTuningResult result, double kF) {
         double Ku = result.Ku;

@@ -16,7 +16,7 @@ import org.firstinspires.ftc.teamcode.subsystems.goal_trackers.GoalTrackerSimple
 import org.firstinspires.ftc.teamcode.utils.Ballistics;
 import org.firstinspires.ftc.teamcode.utils.SubsystemBase;
 
-public class SimpleFeederAndFlywheel implements SubsystemBase {
+public class SimpleFeederAndFlywheel implements SubsystemBase, Flywheel {
     public boolean isFlywheelIdled = false;
     GoalTrackerSimple goalTrackerSimple;
     private DcMotorEx flywheel;
@@ -37,12 +37,13 @@ public class SimpleFeederAndFlywheel implements SubsystemBase {
 
     @Override
     public void update() {
-        flywheel.setVelocity((!isFlywheelIdled) ? desiredRPS() * GOBILDA_5203_6000RPM : 0);
+        flywheel.setVelocity((!isFlywheelIdled) ? getTargetRPS() * GOBILDA_5203_6000RPM : 0);
         simpleTelemetry.addData("AdvancedFlywheel RPS", getFlywheelRPS());
         simpleTelemetry.addData("AdvancedFlywheel Error", getFlywheelErrorRPS());
     }
 
-    double desiredRPS() {
+    @Override
+    public double getTargetRPS() {
         return Ballistics.calculateFlywheelRPS(goalTrackerSimple.getDistance());
     }
 
@@ -51,7 +52,12 @@ public class SimpleFeederAndFlywheel implements SubsystemBase {
     }
 
     double getFlywheelErrorRPS() {
-        return getFlywheelRPS() - desiredRPS();
+        return getFlywheelRPS() - getTargetRPS();
+    }
+
+    @Override
+    public double getRealRPS() {
+        return 0;
     }
 
     public void requestReversedFeed() {
@@ -83,5 +89,4 @@ public class SimpleFeederAndFlywheel implements SubsystemBase {
     public void servoToSmallBall() {
         servo.setPosition(SERVO_SMALL_BALL);
     }
-
 }
