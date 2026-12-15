@@ -1,4 +1,7 @@
-package org.firstinspires.ftc.teamcode.subsystems.colour_sensors;
+package org.firstinspires.ftc.teamcode.interfaces;
+
+import org.firstinspires.ftc.teamcode.subsystems.colour_sensors.BallColor;
+import org.firstinspires.ftc.teamcode.subsystems.colour_sensors.BallSize;
 
 public interface ColourSensor {
     default BallSize ballSize() {

@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.subsystems.goal_trackers;
+package org.firstinspires.ftc.teamcode.interfaces;
 
 public interface GoalTracker {
 

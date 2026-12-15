@@ -8,19 +8,18 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.configs.BotHardware;
+import org.firstinspires.ftc.teamcode.interfaces.SubsystemBase;
 import org.firstinspires.ftc.teamcode.subsystems.colour_sensors.BallSize;
 import org.firstinspires.ftc.teamcode.subsystems.flywheels.AdvancedFlywheel;
-import org.firstinspires.ftc.teamcode.utils.MotorBasicActions;
-import org.firstinspires.ftc.teamcode.utils.SubsystemBase;
 
 @Configurable
-public class Feeder implements SubsystemBase, MotorBasicActions {
+public class Feeder implements SubsystemBase {
     public static double NECTAR_SERVO_POS = 0.0;
     public static double POLLEN_SERVO_POS = 0.45;
     private final AdvancedFlywheel advancedFlywheel;
+    private final boolean reverseMode = false;
     // private final ColourDetector colourDetector;
     private double desiredPower = 0;
-    private boolean reverseMode = false;
     private DcMotor feeder;
     private Servo servo;
     // private WebcamName insideCam;
@@ -82,15 +81,4 @@ public class Feeder implements SubsystemBase, MotorBasicActions {
         }
     }
 
-    public void stopMotor() {
-        desiredPower = 0;
-    }
-
-    public void reverseMode() {
-        reverseMode = true;
-    }
-
-    public void deactivateReverseMode() {
-        reverseMode = false;
-    }
 }

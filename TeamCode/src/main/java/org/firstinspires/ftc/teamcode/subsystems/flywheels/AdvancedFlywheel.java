@@ -20,7 +20,8 @@ import com.bylazar.configurables.annotations.Configurable;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 
 import org.firstinspires.ftc.teamcode.configs.BotHardware;
-import org.firstinspires.ftc.teamcode.utils.SubsystemBase;
+import org.firstinspires.ftc.teamcode.interfaces.Flywheel;
+import org.firstinspires.ftc.teamcode.interfaces.SubsystemBase;
 
 @Configurable
 public class AdvancedFlywheel implements SubsystemBase, Flywheel {

@@ -7,7 +7,7 @@ import java.util.function.Consumer;
 public class TuneWithGamepad {
     private double value;
 
-    public TuneWithGamepad(double sensitivity, GamepadWrapper.GamepadButtonWrapper increase, GamepadWrapper.GamepadButtonWrapper reduce, Consumer<Double> updateVal, double defaultVal) {
+    public TuneWithGamepad(double defaultVal, double sensitivity, GamepadWrapper.GamepadButtonWrapper increase, GamepadWrapper.GamepadButtonWrapper reduce, Consumer<Double> updateVal) {
         value = defaultVal;
         increase.onPress(() -> {
             value += sensitivity;

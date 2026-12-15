@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.subsystems.loggers;
 import static org.firstinspires.ftc.teamcode.configs.Globals.simpleTelemetry;
 
 import org.firstinspires.ftc.teamcode.configs.BotHardware;
-import org.firstinspires.ftc.teamcode.utils.SubsystemBase;
+import org.firstinspires.ftc.teamcode.interfaces.SubsystemBase;
 
 import java.util.function.Supplier;
 

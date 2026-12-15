@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.subsystems.flywheels;
+package org.firstinspires.ftc.teamcode.interfaces;
 
 public interface Flywheel {
     default double getTargetRPM() {
