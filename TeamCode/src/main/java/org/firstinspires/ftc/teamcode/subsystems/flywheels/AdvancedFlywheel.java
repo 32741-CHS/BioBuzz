@@ -49,10 +49,6 @@ public class AdvancedFlywheel implements SubsystemBase, Flywheel {
         // this.colourDetector = cam;
     }
 
-    public static void setDesiredFlywheelRPS(double rps) {
-        desiredFlywheelRPS = rps;
-    }
-
     public void changeGoal(double distance, double zRadians) {
         this.distance = distance;
         this.zRadians = zRadians;
@@ -183,11 +179,6 @@ public class AdvancedFlywheel implements SubsystemBase, Flywheel {
         return getFlywheelRPS() - desiredFlywheelRPS;
     }
 
-
-    public boolean isReadyForFeed() {
-        return Math.abs(getFlywheelErrorRPS()) <= FLYWHEEL_ERROR_TOL;
-    }
-
     @Override
     public double getTargetRPS() {
         return desiredFlywheelRPS;
@@ -196,5 +187,9 @@ public class AdvancedFlywheel implements SubsystemBase, Flywheel {
     @Override
     public double getRealRPS() {
         return flywheel.getVelocity() * GOBILDA_5203_6000RPM;
+    }
+
+    public boolean isReadyForFeed() {
+        return Math.abs(getFlywheelErrorRPS()) <= FLYWHEEL_ERROR_TOL;
     }
 }

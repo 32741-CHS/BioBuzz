@@ -8,15 +8,15 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.configs.BotHardware;
+import org.firstinspires.ftc.teamcode.interfaces.Flywheel;
 import org.firstinspires.ftc.teamcode.interfaces.SubsystemBase;
 import org.firstinspires.ftc.teamcode.subsystems.colour_sensors.BallSize;
-import org.firstinspires.ftc.teamcode.subsystems.flywheels.AdvancedFlywheel;
 
 @Configurable
 public class Feeder implements SubsystemBase {
     public static double NECTAR_SERVO_POS = 0.0;
     public static double POLLEN_SERVO_POS = 0.45;
-    private final AdvancedFlywheel advancedFlywheel;
+    private final Flywheel advancedFlywheel;
     private final boolean reverseMode = false;
     // private final ColourDetector colourDetector;
     private double desiredPower = 0;
@@ -25,7 +25,7 @@ public class Feeder implements SubsystemBase {
     // private WebcamName insideCam;
     private BallSize currentBallSize = BallSize.Big;
 
-    public Feeder(AdvancedFlywheel advancedFlywheel) {
+    public Feeder(Flywheel advancedFlywheel) {
         this.advancedFlywheel = advancedFlywheel;
         // this.colourDetector = colourDetector;
     }

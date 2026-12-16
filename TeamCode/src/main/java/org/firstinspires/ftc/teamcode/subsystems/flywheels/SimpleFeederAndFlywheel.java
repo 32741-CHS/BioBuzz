@@ -13,18 +13,18 @@ import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.configs.BotHardware;
 import org.firstinspires.ftc.teamcode.interfaces.Flywheel;
+import org.firstinspires.ftc.teamcode.interfaces.GoalTracker;
 import org.firstinspires.ftc.teamcode.interfaces.SubsystemBase;
-import org.firstinspires.ftc.teamcode.subsystems.goal_trackers.GoalTrackerSimple;
 import org.firstinspires.ftc.teamcode.utils.Ballistics;
 
 public class SimpleFeederAndFlywheel implements SubsystemBase, Flywheel {
     public boolean isFlywheelIdled = false;
-    GoalTrackerSimple goalTrackerSimple;
+    GoalTracker goalTrackerSimple;
     private DcMotorEx flywheel;
     private DcMotor feeder;
     private Servo servo;
 
-    public SimpleFeederAndFlywheel(GoalTrackerSimple gts) {
+    public SimpleFeederAndFlywheel(GoalTracker gts) {
         goalTrackerSimple = gts;
     }
 
