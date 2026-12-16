@@ -18,9 +18,9 @@ public class PedroPositionLogger<T> implements SubsystemBase {
     @Override
     public void init(BotHardware botHardware) {
         loggers = List.of(
-                new GenericLogger<Double>("Position X", () -> drivetrain.getX()),
-                new GenericLogger<Double>("Position Y", () -> drivetrain.getY()),
-                new GenericLogger<Double>("Position Heading", () -> drivetrain.getHeading())
+                new GenericLogger<Double>("Position X", drivetrain::getX),
+                new GenericLogger<Double>("Position Y", drivetrain::getY),
+                new GenericLogger<Double>("Position Heading", drivetrain::getHeading)
         );
     }
 
