@@ -8,7 +8,7 @@ import com.bylazar.configurables.annotations.Configurable;
  * just by changing this file.
  */
 @Configurable
-public final class AutoTunerConfig {
+public final class AutoTunerConstants {
 
     /**
      * Number of full oscillation cycles to average for the Ku/Tu calculation.
@@ -79,6 +79,6 @@ public final class AutoTunerConfig {
      */
     public static String MOTOR_NAME = "motor";
 
-    private AutoTunerConfig() {
+    private AutoTunerConstants() {
     }
 }

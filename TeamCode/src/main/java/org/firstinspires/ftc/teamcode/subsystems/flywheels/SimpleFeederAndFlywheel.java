@@ -15,9 +15,20 @@ import org.firstinspires.ftc.teamcode.configs.BotHardware;
 import org.firstinspires.ftc.teamcode.interfaces.Flywheel;
 import org.firstinspires.ftc.teamcode.interfaces.GoalTracker;
 import org.firstinspires.ftc.teamcode.interfaces.SubsystemBase;
-import org.firstinspires.ftc.teamcode.utils.Ballistics;
+import org.firstinspires.ftc.teamcode.utils.DataInterpolation;
 
 public class SimpleFeederAndFlywheel implements SubsystemBase, Flywheel {
+    public static final DataInterpolation distanceToSpeedLookUp =
+            new DataInterpolation(
+                    new double[][]{
+                            {0.71, 37.0},
+                            {1.4, 43.5},
+                            {1.85, 52.5},
+                            {2.85, 64.5},
+                            {3.2, 70.1},
+                            {3.45, 73.5}
+                    });
+
     public boolean isFlywheelIdled = false;
     GoalTracker goalTrackerSimple;
     private DcMotorEx flywheel;
@@ -45,7 +56,12 @@ public class SimpleFeederAndFlywheel implements SubsystemBase, Flywheel {
 
     @Override
     public double getTargetRPS() {
-        return Ballistics.calculateFlywheelRPS(goalTrackerSimple.getDistance());
+        Double distance = goalTrackerSimple.getDistance();
+        if (distance == null) return 0;
+        if (Double.isNaN(distance) || Double.isInfinite(distance)) {
+            return 0.0;
+        }
+        return distanceToSpeedLookUp.interpolate(distance);
     }
 
     double getFlywheelRPS() {

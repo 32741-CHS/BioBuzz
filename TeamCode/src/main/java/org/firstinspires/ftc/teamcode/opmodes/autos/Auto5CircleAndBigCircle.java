@@ -14,7 +14,7 @@ import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
-import org.firstinspires.ftc.teamcode.configs.pedro.Constants;
+import org.firstinspires.ftc.teamcode.configs.PedroConstants;
 
 @Autonomous(name = "Auto5CircleAndBigCircle", group = "Autonomous")
 public class Auto5CircleAndBigCircle extends LinearOpMode {
@@ -37,7 +37,7 @@ public class Auto5CircleAndBigCircle extends LinearOpMode {
     @Override
     public void runOpMode() {
         Scheduler.reset();
-        follower = Constants.create(hardwareMap);
+        follower = PedroConstants.create(hardwareMap);
         follower.setPose(start);
         follower.update();
 

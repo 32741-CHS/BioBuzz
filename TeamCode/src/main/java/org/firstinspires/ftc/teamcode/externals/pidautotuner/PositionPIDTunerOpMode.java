@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.opmodes.pidautotuner;
+package org.firstinspires.ftc.teamcode.externals.pidautotuner;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.teamcode.configs.AutoTunerConfig;
+import org.firstinspires.ftc.teamcode.configs.AutoTunerConstants;
 
 import java.util.List;
 
@@ -17,7 +17,7 @@ import java.util.List;
  *
  * <h2>Setup</h2>
  * <ol>
- *     <li>Edit {@link AutoTunerConfig} -- set {@code MOTOR_NAME},
+ *     <li>Edit {@link AutoTunerConstants} -- set {@code MOTOR_NAME},
  *         {@code POSITION_TARGET_TICKS}, and check {@code REVERSED}.</li>
  *     <li>Make sure the mechanism can safely move
  *         {@code +/- POSITION_TARGET_TICKS} from its current position without
@@ -43,8 +43,8 @@ public class PositionPIDTunerOpMode extends LinearOpMode {
 
     @Override
     public void runOpMode() {
-        DcMotorEx motor = hardwareMap.get(DcMotorEx.class, AutoTunerConfig.MOTOR_NAME);
-        motor.setDirection(AutoTunerConfig.REVERSED
+        DcMotorEx motor = hardwareMap.get(DcMotorEx.class, AutoTunerConstants.MOTOR_NAME);
+        motor.setDirection(AutoTunerConstants.REVERSED
                 ? DcMotorSimple.Direction.REVERSE
                 : DcMotorSimple.Direction.FORWARD);
         motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -52,8 +52,8 @@ public class PositionPIDTunerOpMode extends LinearOpMode {
         motor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         telemetry.addLine("=== PID Auto Tuner (Position) ===");
-        telemetry.addData("Motor", AutoTunerConfig.MOTOR_NAME);
-        telemetry.addData("Target offset (ticks)", AutoTunerConfig.POSITION_TARGET_TICKS);
+        telemetry.addData("Motor", AutoTunerConstants.MOTOR_NAME);
+        telemetry.addData("Target offset (ticks)", AutoTunerConstants.POSITION_TARGET_TICKS);
         telemetry.addLine("Press START. The mechanism will oscillate on its own.");
         telemetry.update();
 
@@ -61,14 +61,14 @@ public class PositionPIDTunerOpMode extends LinearOpMode {
         if (isStopRequested()) return;
 
         int startPosition = motor.getCurrentPosition();
-        double setpoint = startPosition + AutoTunerConfig.POSITION_TARGET_TICKS;
+        double setpoint = startPosition + AutoTunerConstants.POSITION_TARGET_TICKS;
 
         RelayAutoTuner tuner = new RelayAutoTuner(
                 setpoint,
-                AutoTunerConfig.RELAY_AMPLITUDE,
-                AutoTunerConfig.POSITION_HYSTERESIS_TICKS,
-                AutoTunerConfig.CYCLES_TO_COLLECT,
-                AutoTunerConfig.CYCLES_TO_IGNORE
+                AutoTunerConstants.RELAY_AMPLITUDE,
+                AutoTunerConstants.POSITION_HYSTERESIS_TICKS,
+                AutoTunerConstants.CYCLES_TO_COLLECT,
+                AutoTunerConstants.CYCLES_TO_IGNORE
         );
 
         ElapsedTime timer = new ElapsedTime();
@@ -84,11 +84,11 @@ public class PositionPIDTunerOpMode extends LinearOpMode {
             telemetry.addData("Position", position);
             telemetry.addData("Setpoint", "%.1f", setpoint);
             telemetry.addData("Cycles collected", "%d / %d", tuner.cyclesCollected(),
-                    AutoTunerConfig.CYCLES_TO_COLLECT + AutoTunerConfig.CYCLES_TO_IGNORE);
+                    AutoTunerConstants.CYCLES_TO_COLLECT + AutoTunerConstants.CYCLES_TO_IGNORE);
             telemetry.addData("Elapsed (s)", "%.1f", now);
             telemetry.update();
 
-            if (now > AutoTunerConfig.RELAY_TEST_TIMEOUT_S) {
+            if (now > AutoTunerConstants.RELAY_TEST_TIMEOUT_S) {
                 timedOut = true;
                 break;
             }

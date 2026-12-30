@@ -42,7 +42,7 @@ public class AdvancedTeleOp extends OpMode {
                 (shooterGamepad = GamepadWrapper.newOperatorGamepad(gamepad2)),
                 (drivetrain = new Drivetrain(0, 0, 0)),
 
-                (turretAdvanced = new TurretAdvanced(drivetrain)),
+                (turretAdvanced = new TurretAdvanced(goaltracker, drivetrain)),
                 (advancedFlywheel = new AdvancedFlywheel(/*, colourDetector*/)),
                 (feeder = new Feeder(advancedFlywheel/*, colourDetector*/))
         );
@@ -65,23 +65,5 @@ public class AdvancedTeleOp extends OpMode {
                 "[drivetrain] Heading",
                 Math.toDegrees(drivetrain.getHeading())
         );
-
-        // AdvancedFlywheel & TurretAdvanced
-        if (goaltracker.getBest() != null) {
-            double distanceToGoal = goaltracker.getDistance();
-            double xRadians = goaltracker.getXRadians();
-            double zRadians = goaltracker.getZRadians();
-            if (turretAdvanced != null) {
-                turretAdvanced.setHasGoal(true);
-                turretAdvanced.changeGoal(distanceToGoal, xRadians, zRadians);
-            }
-            if (advancedFlywheel != null) {
-                advancedFlywheel.changeGoal(distanceToGoal, zRadians);
-            }
-        } else {
-            if (turretAdvanced != null) {
-                turretAdvanced.setHasGoal(false);
-            }
-        }
     }
 }

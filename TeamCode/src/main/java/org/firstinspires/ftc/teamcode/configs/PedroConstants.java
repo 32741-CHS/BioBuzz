@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.configs.pedro;
+package org.firstinspires.ftc.teamcode.configs;
 
 /// Generated code goes here!! Go to Tuning to see how to generate code
 
@@ -18,7 +18,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 
-public class Constants {
+public class PedroConstants {
 
     public static PinpointConfig localizerConfig = new PinpointConfig(c -> {
         c.name.set("pinpoint");
@@ -32,10 +32,10 @@ public class Constants {
     });
 
     public static MecanumConfig drivetrainConfig = new MecanumConfig(c -> {
-        c.frontLeftName.set("flDrive");
-        c.frontRightName.set("frDrive");
-        c.backLeftName.set("blDrive");
-        c.backRightName.set("brDrive");
+        c.frontLeftName.set(BotHardware.FL_MOTOR_NAME);
+        c.frontRightName.set(BotHardware.FR_MOTOR_NAME);
+        c.backLeftName.set(BotHardware.BL_MOTOR_NAME);
+        c.backRightName.set(BotHardware.BR_MOTOR_NAME);
         c.frontLeftDirection.set(DcMotorSimple.Direction.REVERSE);
         c.frontRightDirection.set(DcMotorSimple.Direction.FORWARD);
         c.backLeftDirection.set(DcMotorSimple.Direction.FORWARD);

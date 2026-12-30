@@ -12,9 +12,6 @@ public class SimpleTelemetry {
     private static final TelemetryManager panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
     private @Nullable Telemetry telemetry;
 
-    public SimpleTelemetry() {
-    }
-
     public <T> void addData(String key, T value) {
         panelsTelemetry.addData(key, value);
         if (telemetry != null) telemetry.addData(key, value);

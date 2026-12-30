@@ -22,28 +22,9 @@ public class BotHardware {
             FL_MOTOR_NAME = "flDrive",
             FR_MOTOR_NAME = "frDrive",
             BL_MOTOR_NAME = "blDrive",
-            BR_MOTOR_NAME = "brDrive",
-            TURRET_MOTOR_NAME = "turret",
-            FLYWHEEL_MOTOR_NAME = "flywheel",
-            FEEDER_MOTOR_NAME = "feeder",
-            INTAKE_MOTOR_NAME = "intake",
-            IMU_NAME = "imu",
-            PINPOINT_NAME = "pinpoint",
-            SERVO_NAME = "servo",
-            MAIN_WEBCAM_NAME = "vision",
-            INSIDE_WEBCAM_NAME = "insideCam";
-
+            BR_MOTOR_NAME = "brDrive";
     public final HardwareMap hardwareMap;
-    public final @Nullable DcMotor
-            flDrive,
-            frDrive,
-            blDrive,
-            brDrive,
-            feeder,
-            intake,
-            flywheel;
-    //            turret,
-
+    public final @Nullable DcMotor flDrive, frDrive, blDrive, brDrive, feeder, intake, flywheel;
     public final @Nullable IMU imu;
     public final @Nullable WebcamName vision, insideCam;
     public final @Nullable GoBildaPinpointDriver pinpoint;
@@ -56,14 +37,14 @@ public class BotHardware {
         blDrive = safeGet(DcMotor.class, BL_MOTOR_NAME);
         brDrive = safeGet(DcMotor.class, BR_MOTOR_NAME);
 //        turret = safeGet(DcMotor.class, TURRET_MOTOR_NAME);
-        flywheel = safeGet(DcMotor.class, FLYWHEEL_MOTOR_NAME);
-        feeder = safeGet(DcMotor.class, FEEDER_MOTOR_NAME);
-        intake = safeGet(DcMotor.class, INTAKE_MOTOR_NAME);
-        imu = safeGet(IMU.class, IMU_NAME);
-        vision = safeGet(WebcamName.class, MAIN_WEBCAM_NAME);
-        insideCam = safeGet(WebcamName.class, INSIDE_WEBCAM_NAME);
-        pinpoint = safeGet(GoBildaPinpointDriver.class, PINPOINT_NAME);
-        servo = safeGet(Servo.class, SERVO_NAME);
+        flywheel = safeGet(DcMotor.class, "flywheel");
+        feeder = safeGet(DcMotor.class, "feeder");
+        intake = safeGet(DcMotor.class, "intake");
+        imu = safeGet(IMU.class, "pinpoint");
+        vision = safeGet(WebcamName.class, "vision");
+        insideCam = safeGet(WebcamName.class, "insideCam");
+        pinpoint = safeGet(GoBildaPinpointDriver.class, "pinpoint");
+        servo = safeGet(Servo.class, "servo");
 
         DcMotor.RunMode
                 noEn = DcMotor.RunMode.RUN_WITHOUT_ENCODER,
@@ -82,7 +63,6 @@ public class BotHardware {
         if (frDrive != null) configMotor(frDrive, dirF, brake, noEn);
         if (blDrive != null) configMotor(blDrive, dirR, brake, noEn);
         if (brDrive != null) configMotor(brDrive, dirF, brake, noEn);
-//        if (turret != null) configMotor(turret, dirF, brake, noEn);
         if (flywheel != null)
             configMotor(flywheel, dirF, roll, true, new PIDFCoefficients(Globals.flywheelKP, 0.0001, 0, Globals.flywheelKF));
         if (feeder != null) configMotor(feeder, dirR, brake, noEn);

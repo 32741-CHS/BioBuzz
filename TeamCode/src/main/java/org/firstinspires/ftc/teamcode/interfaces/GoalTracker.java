@@ -1,13 +1,17 @@
 package org.firstinspires.ftc.teamcode.interfaces;
 
+import androidx.annotation.Nullable;
+
 public interface GoalTracker {
 
+    @Nullable
+    Double getDistance();
 
-    double getDistance();
+    @Nullable
+    Double getXRadians();
 
-    double getXRadians();
-
-    double getZRadians();
+    @Nullable
+    Double getZRadians();
 
 
 }

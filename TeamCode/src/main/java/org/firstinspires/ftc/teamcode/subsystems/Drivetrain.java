@@ -8,7 +8,7 @@ import com.pedropathing.math.Pose;
 
 import org.firstinspires.ftc.teamcode.configs.BotHardware;
 import org.firstinspires.ftc.teamcode.configs.Globals;
-import org.firstinspires.ftc.teamcode.configs.pedro.Constants;
+import org.firstinspires.ftc.teamcode.configs.PedroConstants;
 import org.firstinspires.ftc.teamcode.interfaces.SubsystemBase;
 
 /// OldDrivetrain class design for movement handling.
@@ -45,7 +45,7 @@ public class Drivetrain implements SubsystemBase {
 
     @Override
     public void init(BotHardware botHardware) {
-        follower = Constants.create(botHardware.hardwareMap);
+        follower = PedroConstants.create(botHardware.hardwareMap);
         this.setPosition(startPose);
         follower.update();
     }

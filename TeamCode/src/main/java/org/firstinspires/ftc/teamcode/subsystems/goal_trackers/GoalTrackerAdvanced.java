@@ -20,14 +20,10 @@ import org.firstinspires.ftc.vision.apriltag.AprilTagSingleDetection;
 @Configurable
 public class GoalTrackerAdvanced implements SubsystemBase, GoalTracker {
     // config
-    public static long GoalMemoryTimeoutMillisecs = 1500;
-
     private AprilTagProcessor aprilTag;
-    private double distanceToGoal = Double.NaN;
-    private double xRadians = Double.NaN;
-    private double zRadians = Double.NaN;
-    private @Nullable AprilTagDetection currBest = null;
-    private long lastSeenGoalTimestampMillisecs = 0;
+    private @Nullable Double distanceToGoal = null;
+    private @Nullable Double xRadians = null;
+    private @Nullable Double zRadians = null;
 
     @Override
     public void init(BotHardware botHardware) {
@@ -49,11 +45,11 @@ public class GoalTrackerAdvanced implements SubsystemBase, GoalTracker {
         simpleTelemetry.addData("GoalTrackerAdvanced AprilTagProcessor", aprilTag != null);
         if (aprilTag == null) return;
 
-        distanceToGoal = Double.NaN;
-        xRadians = Double.NaN;
-        zRadians = Double.NaN;
+        distanceToGoal = null;
+        xRadians = null;
+        zRadians = null;
 
-        AprilTagDetection best = null;
+        @Nullable AprilTagDetection best = null;
 
         simpleTelemetry.addData("GoalTrackerAdvanced Detections", aprilTag.getDetections());
 
@@ -76,7 +72,7 @@ public class GoalTrackerAdvanced implements SubsystemBase, GoalTracker {
             if (Math.abs(detection.ftcPose.roll) >= 90)
                 continue;
 
-            // Prioritize multi-tag Cluster detections for higher accuracy, or choose closest
+            // Prioritise multi-tag Cluster detections for higher accuracy, or choose closest
             boolean isCluster = detection instanceof AprilTagClusterDetection;
             boolean bestIsCluster = best instanceof AprilTagClusterDetection;
 
@@ -85,17 +81,15 @@ public class GoalTrackerAdvanced implements SubsystemBase, GoalTracker {
             }
         }
 
-        currBest = best;
         if (best == null) {
             simpleTelemetry.addData("GoalTrackerAdvanced Best", "Not found");
-            xRadians = 0;
+            xRadians = null;
             return;
         } else {
             simpleTelemetry.addData("GoalTrackerAdvanced Best", "Found");
         }
 
         simpleTelemetry.addData("GoalTrackerAdvanced Best", best);
-        lastSeenGoalTimestampMillisecs = System.currentTimeMillis();
 
         distanceToGoal = best.ftcPose.range / 100 * 2.54; // Convert from inch to metres
         xRadians = Math.toRadians(best.ftcPose.bearing);
@@ -117,23 +111,18 @@ public class GoalTrackerAdvanced implements SubsystemBase, GoalTracker {
         return null;
     }
 
-    public void setTeam(boolean isRed) {
-        isRedAlliance = isRed;
-    }
-
-    public double getDistance() {
+    @Override
+    public Double getDistance() {
         return distanceToGoal;
     }
 
-    public double getXRadians() {
+    @Override
+    public Double getXRadians() {
         return xRadians;
     }
 
-    public double getZRadians() {
+    @Override
+    public Double getZRadians() {
         return zRadians;
-    }
-
-    public AprilTagDetection getBest() {
-        return currBest;
     }
 }

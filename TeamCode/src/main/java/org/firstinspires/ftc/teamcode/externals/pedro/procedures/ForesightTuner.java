@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.configs.pedro.procedures;
+package org.firstinspires.ftc.teamcode.externals.pedro.procedures;
 
 import static com.pedropathing.utils.Utils.linearFit;
 import static com.pedropathing.utils.Utils.quadraticFit;

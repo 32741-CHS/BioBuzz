@@ -93,15 +93,15 @@ public class GoalTrackerSimple implements SubsystemBase, GoalTracker {
         return null;
     }
 
-    public double getDistance() {
+    public Double getDistance() {
         return distanceToGoal;
     }
 
-    public double getXRadians() {
+    public Double getXRadians() {
         return xHeading;
     }
 
-    public double getZRadians() {
+    public Double getZRadians() {
         return zHeading;
     }
 }

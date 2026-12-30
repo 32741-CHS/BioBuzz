@@ -14,7 +14,7 @@ import org.firstinspires.ftc.teamcode.configs.BotHardware;
 import org.firstinspires.ftc.teamcode.configs.Globals;
 import org.firstinspires.ftc.teamcode.interfaces.ColourSensor;
 import org.firstinspires.ftc.teamcode.interfaces.SubsystemBase;
-import org.firstinspires.ftc.teamcode.utils.Vector2D;
+import org.firstinspires.ftc.teamcode.utils.positionals.Coordinate2D;
 import org.firstinspires.ftc.vision.VisionPortal;
 import org.firstinspires.ftc.vision.VisionProcessor;
 import org.opencv.core.Mat;
@@ -72,7 +72,7 @@ public final class ColourDetector implements SubsystemBase, ColourSensor {
 
     // coord should be from (1, 1) to (0, 0) aka it takes percentages
     private int getRGB(WebcamName cam) {
-        Vector2D coord = new Vector2D(0.5, 0.5);
+        Coordinate2D coord = new Coordinate2D(0.5, 0.5);
         if (cam == null || coord == null) {
             return Color.BLACK;
         }
@@ -80,7 +80,7 @@ public final class ColourDetector implements SubsystemBase, ColourSensor {
         PixelProcessor proc = processors.get(cam);
         if (proc == null) return Color.BLACK;
 
-        proc.setCoordinates(coord.x, coord.y);
+        proc.setCoordinates(coord.getX(), coord.getY());
 
         if (!proc.hasProcessedFrame()) return Color.BLACK;
 
@@ -101,14 +101,14 @@ public final class ColourDetector implements SubsystemBase, ColourSensor {
     }
 
     private static class PixelProcessor implements VisionProcessor {
-        private volatile Vector2D Coordinates = new Vector2D(0.5, 0.5);
+        private volatile Coordinate2D Coordinates = new Coordinate2D(0.5, 0.5);
         private volatile int lastColor = Color.BLACK;
         private volatile boolean processedFrame = false;
 
         public void setCoordinates(double normX, double normY) {
             normX = Math.max(0.0, Math.min(1.0, normX));
             normY = Math.max(0.0, Math.min(1.0, normY));
-            Coordinates = new Vector2D(normX, normY);
+            Coordinates = new Coordinate2D(normX, normY);
         }
 
         public int getLastColor() {
@@ -129,11 +129,11 @@ public final class ColourDetector implements SubsystemBase, ColourSensor {
                 return null;
             }
 
-            Vector2D target = Coordinates;
+            Coordinate2D target = Coordinates;
             // Convert percentages into exact pixel coordinates for whatever resolution is
             // running
-            int x = (int) (target.x * frame.cols());
-            int y = (int) (target.y * frame.rows());
+            int x = (int) (target.getX() * frame.cols());
+            int y = (int) (target.getY() * frame.rows());
 
 
             // Clamp values so they never go out of bounds if normX or normY is 1.0

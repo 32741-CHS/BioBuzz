@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.opmodes.pidautotuner;
+package org.firstinspires.ftc.teamcode.externals.pidautotuner;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.teamcode.configs.AutoTunerConfig;
+import org.firstinspires.ftc.teamcode.configs.AutoTunerConstants;
 
 import java.util.List;
 
@@ -18,7 +18,7 @@ import java.util.List;
  *
  * <h2>Setup</h2>
  * <ol>
- *     <li>Edit {@link AutoTunerConfig} -- set {@code MOTOR_NAME},
+ *     <li>Edit {@link AutoTunerConstants} -- set {@code MOTOR_NAME},
  *         {@code VELOCITY_TARGET_TICKS_PER_SEC} to roughly your real shooting
  *         speed, and check {@code REVERSED}.</li>
  *     <li>Run this OpMode. Press start.</li>
@@ -50,8 +50,8 @@ public class VelocityPIDFTunerOpMode extends LinearOpMode {
 
     @Override
     public void runOpMode() {
-        DcMotorEx motor = hardwareMap.get(DcMotorEx.class, AutoTunerConfig.MOTOR_NAME);
-        motor.setDirection(AutoTunerConfig.REVERSED
+        DcMotorEx motor = hardwareMap.get(DcMotorEx.class, AutoTunerConstants.MOTOR_NAME);
+        motor.setDirection(AutoTunerConstants.REVERSED
                 ? DcMotorSimple.Direction.REVERSE
                 : DcMotorSimple.Direction.FORWARD);
         motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
@@ -59,8 +59,8 @@ public class VelocityPIDFTunerOpMode extends LinearOpMode {
         motor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         telemetry.addLine("=== PIDF Auto Tuner (Velocity) ===");
-        telemetry.addData("Motor", AutoTunerConfig.MOTOR_NAME);
-        telemetry.addData("Target velocity (ticks/s)", AutoTunerConfig.VELOCITY_TARGET_TICKS_PER_SEC);
+        telemetry.addData("Motor", AutoTunerConstants.MOTOR_NAME);
+        telemetry.addData("Target velocity (ticks/s)", AutoTunerConstants.VELOCITY_TARGET_TICKS_PER_SEC);
         telemetry.addLine("Press START. Phase 1: relay test (automatic).");
         telemetry.update();
 
@@ -70,11 +70,11 @@ public class VelocityPIDFTunerOpMode extends LinearOpMode {
         // ---------------- Phase 1: relay test for Ku / Tu ----------------
 
         RelayAutoTuner tuner = new RelayAutoTuner(
-                AutoTunerConfig.VELOCITY_TARGET_TICKS_PER_SEC,
-                AutoTunerConfig.RELAY_AMPLITUDE,
-                AutoTunerConfig.VELOCITY_HYSTERESIS_TICKS_PER_SEC,
-                AutoTunerConfig.CYCLES_TO_COLLECT,
-                AutoTunerConfig.CYCLES_TO_IGNORE
+                AutoTunerConstants.VELOCITY_TARGET_TICKS_PER_SEC,
+                AutoTunerConstants.RELAY_AMPLITUDE,
+                AutoTunerConstants.VELOCITY_HYSTERESIS_TICKS_PER_SEC,
+                AutoTunerConstants.CYCLES_TO_COLLECT,
+                AutoTunerConstants.CYCLES_TO_IGNORE
         );
 
         ElapsedTime timer = new ElapsedTime();
@@ -88,13 +88,13 @@ public class VelocityPIDFTunerOpMode extends LinearOpMode {
 
             telemetry.addLine("=== Phase 1: Relay Test ===");
             telemetry.addData("Velocity (ticks/s)", "%.1f", velocity);
-            telemetry.addData("Target (ticks/s)", "%.1f", AutoTunerConfig.VELOCITY_TARGET_TICKS_PER_SEC);
+            telemetry.addData("Target (ticks/s)", "%.1f", AutoTunerConstants.VELOCITY_TARGET_TICKS_PER_SEC);
             telemetry.addData("Cycles collected", "%d / %d", tuner.cyclesCollected(),
-                    AutoTunerConfig.CYCLES_TO_COLLECT + AutoTunerConfig.CYCLES_TO_IGNORE);
+                    AutoTunerConstants.CYCLES_TO_COLLECT + AutoTunerConstants.CYCLES_TO_IGNORE);
             telemetry.addData("Elapsed (s)", "%.1f", now);
             telemetry.update();
 
-            if (now > AutoTunerConfig.RELAY_TEST_TIMEOUT_S) {
+            if (now > AutoTunerConstants.RELAY_TEST_TIMEOUT_S) {
                 timedOut = true;
                 break;
             }
@@ -128,20 +128,20 @@ public class VelocityPIDFTunerOpMode extends LinearOpMode {
 
         FeedforwardCharacterizer ff = new FeedforwardCharacterizer();
 
-        for (double power : AutoTunerConfig.FEEDFORWARD_TEST_POWERS) {
+        for (double power : AutoTunerConstants.FEEDFORWARD_TEST_POWERS) {
             if (!opModeIsActive()) break;
 
             motor.setPower(power);
             ElapsedTime settleTimer = new ElapsedTime();
             double lastVelocity = 0;
 
-            while (opModeIsActive() && settleTimer.seconds() < AutoTunerConfig.FEEDFORWARD_SETTLE_TIME_S) {
+            while (opModeIsActive() && settleTimer.seconds() < AutoTunerConstants.FEEDFORWARD_SETTLE_TIME_S) {
                 lastVelocity = motor.getVelocity();
                 telemetry.addLine("=== Phase 2: Feedforward Sweep ===");
                 telemetry.addData("Testing power", "%.2f", power);
                 telemetry.addData("Velocity (ticks/s)", "%.1f", lastVelocity);
                 telemetry.addData("Settling", "%.1f / %.1f s",
-                        settleTimer.seconds(), AutoTunerConfig.FEEDFORWARD_SETTLE_TIME_S);
+                        settleTimer.seconds(), AutoTunerConstants.FEEDFORWARD_SETTLE_TIME_S);
                 telemetry.update();
             }
 
@@ -194,14 +194,14 @@ public class VelocityPIDFTunerOpMode extends LinearOpMode {
                 }
                 double velocity = motor.getVelocity();
                 double output = liveController.calculate(
-                        AutoTunerConfig.VELOCITY_TARGET_TICKS_PER_SEC, velocity, timer.seconds());
+                        AutoTunerConstants.VELOCITY_TARGET_TICKS_PER_SEC, velocity, timer.seconds());
                 motor.setPower(output);
 
                 telemetry.addLine();
                 telemetry.addLine("=== LIVE TEST ACTIVE ===");
                 telemetry.addData("Velocity (ticks/s)", "%.1f", velocity);
-                telemetry.addData("Target (ticks/s)", "%.1f", AutoTunerConfig.VELOCITY_TARGET_TICKS_PER_SEC);
-                telemetry.addData("Error", "%.1f", AutoTunerConfig.VELOCITY_TARGET_TICKS_PER_SEC - velocity);
+                telemetry.addData("Target (ticks/s)", "%.1f", AutoTunerConstants.VELOCITY_TARGET_TICKS_PER_SEC);
+                telemetry.addData("Error", "%.1f", AutoTunerConstants.VELOCITY_TARGET_TICKS_PER_SEC - velocity);
                 telemetry.addData("Output power", "%.3f", output);
             } else {
                 if (liveTestRunning) {

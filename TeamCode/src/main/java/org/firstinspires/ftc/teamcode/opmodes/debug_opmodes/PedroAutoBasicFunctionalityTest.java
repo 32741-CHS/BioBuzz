@@ -12,7 +12,7 @@ import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
-import org.firstinspires.ftc.teamcode.configs.pedro.Constants;
+import org.firstinspires.ftc.teamcode.configs.PedroConstants;
 
 @Autonomous(name = "PedroAutoBasicFunctionalityTest", group = "Tests")
 public class PedroAutoBasicFunctionalityTest extends OpMode {
@@ -34,7 +34,7 @@ public class PedroAutoBasicFunctionalityTest extends OpMode {
     @Override
     public void init() {
         Scheduler.reset();
-        follower = Constants.create(hardwareMap);
+        follower = PedroConstants.create(hardwareMap);
         follower.setPose(start);
 
         Scheduler.reset();
